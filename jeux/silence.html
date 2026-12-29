@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Octet · Le Silence</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="silence.css">
+  <link rel="stylesheet" href="../aventure-minitel.css">
+  <link rel="stylesheet" href="../adoption.css">
+</head>
+<body>
+  <main id="scene">
+    <canvas id="jeu" width="1920" height="1080" aria-label="Octet dans la salle des serveurs, poursuivi par le Silence, une masse noire aux yeux pâles"></canvas>
+    <header id="barre" hidden>
+      <span class="pastille nom" title="Monde">8 · Le Silence</span>
+      <span class="pastille" id="lieu" title="Zone">La salle des serveurs</span>
+      <span class="pastille" id="batterie" title="Batterie"></span>
+      <span class="pastille bits" title="Pouvoirs"><b id="bit-c">C</b><b id="bit-v">V</b><b id="bit-b">B</b></span>
+      <span class="pastille" id="disq" title="Disquettes">💾 0/12</span>
+      <span class="pastille cle" id="o-cle" title="Objet" hidden>🔑 Clé REAPER</span>
+      <span class="etapes" id="etapes" hidden><span>① Isoler</span><span>② Brancher REAPER</span><span>③ Chargement</span></span>
+    </header>
+    <button class="pastille" id="bouton-pause" aria-label="Pause" hidden>❚❚</button>
+    <p id="message" aria-live="polite" hidden></p>
+
+    <section id="debut" class="ecran">
+      <p class="date">Chapitre 8 · 15 novembre 1984, 0 h 47 · Chef final</p>
+      <h1>Le Silence</h1>
+      <p>La salle des serveurs du 3615 s'efface. Traverse ses 5 zones et ramasse les <b>12 disquettes</b>. Le Silence te poursuit : <b>s'il te touche, il t'avale</b>. Puis détruis-le en <b>3 étapes</b> :</p>
+      <ol class="trois">
+        <li><b>Isoler</b><span>arrache ses 3 câbles réseau (garde E)</span></li>
+        <li><b>Brancher</b><span>la clé USB REAPER de Camille (garde E)</span></li>
+        <li><b>Charger</b><span>protège la clé, ramasse les 🛡 boucliers</span></li>
+      </ol>
+      <p class="petit"><kbd>←</kbd><kbd>→</kbd> marcher · <kbd>↑</kbd> ou <kbd>Espace</kbd> sauter ×2 · <kbd>↓</kbd> descendre · <kbd>X</kbd> foncer · <kbd>C</kbd> couleur · <kbd>V</kbd> gravité · <kbd>B</kbd> temps · <kbd>E</kbd> agir</p>
+      <div class="choix"><button id="jouer">Entrer dans la salle</button></div>
+      <p class="petit"><kbd>Échap</kbd> pause &nbsp; <kbd>M</kbd> son &nbsp; · &nbsp; <a href="aventure.html">L'aventure</a> · <a href="../index.html">Menu d'Octet</a></p>
+    </section>
+    <section id="pause" class="ecran" hidden>
+      <h2>Pause</h2>
+      <div class="choix"><button id="reprendre">Reprendre</button><button id="recommencer" class="discret">Recommencer</button><a class="bouton discret" href="../index.html">Menu</a></div>
+      <p class="petit"><kbd>Échap</kbd> reprendre &nbsp; <kbd>M</kbd> son</p>
+    </section>
+    <div id="toast-dossier" role="status" hidden><b>📂</b><span>Tu as récupéré<strong>les dossiers de Camille</strong></span></div>
+    <section id="fin" class="ecran" hidden>
+      <div class="carte-fin">
+        <p class="date" id="nom-niveau">Chapitre 8 · Le Silence</p>
+        <h2 id="titre-fin">01001111</h2>
+        <p class="grosses-etoiles" id="etoiles-fin" aria-label="Étoiles"></p>
+        <div class="bilan">
+          <span><b id="f-temps"></b><small>temps</small></span>
+          <span><b id="f-chutes"></b><small>retours au repère</small></span>
+          <span><b id="f-touches"></b><small>coups reçus</small></span>
+          <span><b id="f-disq"></b><small>disquettes</small></span>
+        </div>
+        <p class="conseil" id="conseil"></p>
+        <p class="souvenir">REAPER a supprimé SILENCE.EXE. Les 8 bits s'allument : 0 1 0 0 1 1 1 1 = « O », comme Octet. Sur le Minitel : « Merci, Octet. Le Silence est parti. Je rentre à la maison. — Camille »</p>
+        <div class="choix"><a class="bouton camille" id="vers-camille" href="camille.html" target="_blank" rel="noopener" hidden>📂 En savoir plus sur Camille →</a><button class="adopter-discret" id="adopter" type="button" hidden title="Rouvrir la fenêtre d'adoption">🤖 adopter Octet</button><button id="rejouer">Rejouer</button><a class="bouton discret" href="aventure.html">L'aventure</a><a class="bouton discret" href="../index.html">Menu</a></div>
+      </div>
+    </section>
+  </main>
+  <script src="../compagnon/octet-donnees.js"></script>
+  <script src="../compagnon/mouvements-donnees.js"></script>
+  <script src="../adoption.js"></script>
+  <script src="../effets/effets-donnees.js"></script>
+  <script src="../effets.js"></script>
+  <script src="../sons.js"></script>
+  <script src="../progres.js"></script>
+  <script src="../aventure-commun.js"></script>
+  <script src="silence-regles.js"></script>
+  <script src="silence.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* 📂 Les dossiers de Camille : papier jauni, encre, tampon rouge, photos noir et blanc (maquettes validées par Sica le 21/12 et le 24/12) */
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; min-height: 100%; }
+body { background: #2b2118; color: #efe4c8; font: 17px/1.45 "Atkinson Hyperlegible", system-ui, sans-serif; }
+.dossiers { max-width: 1200px; margin: 0 auto; padding: 28px max(4vw, 16px); display: grid; gap: 24px; }
+.tete { display: flex; align-items: end; gap: 20px; flex-wrap: wrap; }
+.tete h1 { margin: 0; font: 400 clamp(28px, 4vw, 44px) "Special Elite", monospace; }
+.tampon { display: inline-block; margin: 0 0 6px; padding: 2px 10px; border: 2px solid #b0302a; color: #e0675f; font: 700 13px "JetBrains Mono", monospace; transform: rotate(-3deg); }
+.tete .vide { flex: 1; }
+.compte { margin: 0; font: 700 16px "JetBrains Mono", monospace; color: #ffcc4a; }
+.bas { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.planche { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.photo { position: relative; margin: 0; padding: 8px 8px 44px; border-radius: 4px; background: #efe4c8; color: #2b2118; box-shadow: 0 6px 12px #0008; }
+.photo:nth-child(odd) { transform: rotate(-2deg); } .photo:nth-child(even) { transform: rotate(1.5deg); }
+.photo canvas { display: block; width: 100%; aspect-ratio: 4 / 3; background: #777; }
+.photo figcaption { position: absolute; left: 8px; right: 8px; bottom: 4px; display: grid; }
+.photo .leg { font: 600 20px Caveat, cursive; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.photo .code { font: 700 11px "JetBrains Mono", monospace; color: #8a2c14; }
+.photo.ferme canvas { filter: blur(5px) grayscale(1); clip-path: inset(0); }
+.photo.ferme::after { content: "🔒"; position: absolute; inset: 0 0 40px; display: grid; place-items: center; font-size: 32px; }
+.lancer { display: grid; gap: 14px; }
+.boite { padding: 14px 16px; border-radius: 12px; background: #efe4c8; color: #2b2118; }
+.boite h2 { margin: 0 0 4px; font-size: 18px; }
+.boite p { margin: 4px 0; font-size: 15px; }
+.boite code { display: block; margin: 6px 0 2px; padding: 6px 10px; border-radius: 8px; background: #120d08; color: #7dff9a; font: 700 17px "JetBrains Mono", monospace; }
+.btn { display: inline-block; margin-top: 6px; padding: 6px 14px; border-radius: 10px; background: #2b2118; color: #efe4c8; font-weight: 700; font-size: 15px; text-decoration: none; }
+.btn.bientot { opacity: .6; }
+@media (max-width: 800px) { .bas { grid-template-columns: 1fr; } .planche { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.photo[role=button] { cursor: pointer; transition: transform .2s; }
+.photo[role=button]:hover, .photo[role=button]:focus-visible { transform: rotate(0) scale(1.04); outline: 2px solid #ffcc4a; }
+.note { max-width: min(560px, 92vw); padding: 22px 26px; border: 0; border-radius: 12px; background: #efe4c8; color: #2b2118; box-shadow: 0 12px 40px #000c; }
+.note::backdrop { background: #120d08cc; }
+.note h2 { margin: 6px 0 10px; font: 400 24px "Special Elite", monospace; }
+.note #note-texte { margin: 0 0 16px; font: 400 17px/1.55 "Special Elite", monospace; white-space: pre-line; }
+.note button { padding: 6px 14px; border: 0; border-radius: 10px; background: #2b2118; color: #efe4c8; font: 700 15px "Atkinson Hyperlegible", sans-serif; cursor: pointer; }
+.note-boutons { display: flex; gap: 10px; flex-wrap: wrap; }
+.note #note-ecouter { background: #8a2a1e; }
+.note #note-ecouter[aria-pressed="true"] { background: #5b4a3a; }

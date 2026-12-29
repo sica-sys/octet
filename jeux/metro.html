@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Octet · Le plan de métro</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="metro.css">
+  <link rel="stylesheet" href="../aventure-minitel.css">
+</head>
+<body>
+  <main id="scene">
+    <canvas id="jeu" aria-label="Plan du métro"></canvas>
+    <header id="haut" hidden>
+      <span class="rond" id="rond">1</span><span class="nom" id="titre" title="Ligne">Métro</span><span class="vide"></span>
+      <span class="pastille" title="Disquettes"><i class="disquette"></i><b id="disq">0</b></span>
+      <span class="pastille" title="Vies"><b id="vies">3</b></span>
+      <span class="pastille" title="Rames arrêtées">▬ <b id="arretees">0</b></span>
+      <span class="pastille" id="chrono" title="Temps">0:00</span>
+      <button class="pastille" id="bouton-pause" aria-label="Pause">❚❚</button>
+    </header>
+    <aside id="quai" hidden>
+      <div class="affiche"><h3>Prochaine rame</h3><p class="gros" id="q-prochaine">—</p><ul id="q-rames"></ul></div>
+      <div id="q-aig"></div>
+      <div class="affiche"><h3 id="q-titre-plan">Plan</h3><p id="q-plan1"></p><p id="q-plan2"></p></div>
+    </aside>
+    <p id="aide" hidden><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> rouler sur les lignes &nbsp; <span id="touches"></span> changer un aiguillage &nbsp; <kbd>Échap</kbd> pause</p>
+    <p id="bulle" hidden></p>
+
+    <section id="accueil" class="ecran">
+      <h1>Le plan de métro</h1>
+      <p>Octet est tombé dans un vieux plan de 1984. Ramasse toutes les disquettes, puis file au <b>Serveur</b>.</p>
+      <p>Les rames tournent sans s'arrêter. Avec <kbd>A</kbd> <kbd>Z</kbd> <kbd>E</kbd>, change les aiguillages pour que deux rames se rentrent dedans.</p>
+      <div id="lignes"></div>
+      <a class="bouton discret" href="../index.html">Menu d'Octet</a>
+    </section>
+    <section id="pause" class="ecran" hidden>
+      <h2>Pause</h2>
+      <div class="choix"><button id="reprendre">Reprendre</button><button id="recommencer" class="discret">Recommencer</button></div>
+      <p class="petit"><kbd>Échap</kbd> reprendre &nbsp; <kbd>S</kbd> son</p>
+    </section>
+    <section id="fin" class="ecran" hidden>
+      <div class="carte-fin">
+        <p class="date" id="nom-ligne"></p>
+        <h2 id="titre-fin"></h2>
+        <p class="grosses-etoiles" id="etoiles-fin" aria-label="Étoiles"></p>
+        <div class="bilan">
+          <span><i class="disquette"></i><b id="f-disq"></b><small>disquettes</small></span>
+          <span><b id="f-temps"></b><small id="f-record">temps</small></span>
+          <span><b id="f-arretees"></b><small>rames arrêtées</small></span>
+          <span><b id="f-vies"></b><small>vies</small></span>
+        </div>
+        <p class="conseil" id="conseil"></p>
+        <p id="souvenir" class="souvenir"></p>
+        <div class="choix"><button id="suivant" hidden>Ligne suivante →</button><button id="rejouer" class="discret">Rejouer</button><a class="bouton discret" href="atelier.html">Atelier</a><a class="bouton discret" href="../index.html">Menu</a></div>
+      </div>
+    </section>
+  </main>
+  <script src="../compagnon/octet-donnees.js"></script>
+  <script src="../mondes/rue.js"></script>
+  <script src="../moteur.js"></script>
+  <script src="../dessin.js"></script>
+  <script src="metro-niveaux.js"></script>
+  <script src="../progres.js"></script>
+  <script src="../aventure-commun.js"></script>
+  <script src="metro-regles.js"></script>
+  <script src="../effets/effets-donnees.js"></script>
+  <script src="../effets.js"></script>
+  <script src="../sons.js"></script>
+  <script src="metro.js"></script>
+</body>
+</html>

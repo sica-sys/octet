@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3615 OCTET</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="aventure-minitel.css">
+</head>
+<body>
+  <main id="scene">
+    <canvas id="jeu" aria-label="Zone de jeu"></canvas>
+
+    <div id="barre" hidden>
+      <span class="pastille nom" id="nom-monde" title="Monde"></span>
+      <span class="pastille" title="Disquettes"><i class="disquette"></i><b id="nb-disquettes">0/13</b></span>
+      <span class="pastille" id="chrono" title="Temps">0:00</span>
+      <span class="pastille" title="Touché">✕ <b id="nb-morts">0</b></span>
+      <span class="vide"></span>
+      <span class="pastille" id="dash">DASH</span>
+      <button class="pastille" id="bouton-pause" aria-label="Pause">❚❚</button>
+    </div>
+    <div id="route" hidden><span id="route-fait"></span><i id="route-octet"></i></div>
+    <div id="bits" hidden>
+      <span><kbd>C</kbd> Couleur <b>1</b></span>
+      <span><kbd>V</kbd> Gravité <b>1</b></span>
+      <span><kbd>B</kbd> Temps <b>1</b></span>
+    </div>
+    <p id="message" hidden></p>
+
+    <section id="accueil" class="ecran">
+      <header class="titre">
+        <p class="date">14 NOV 1984 · 23:47</p>
+        <h1>3615 OCTET</h1>
+        <p class="phrase">« Ne l'éteins pas. Il est encore vivant. »</p>
+      </header>
+
+      <a class="atelier" href="jeux/atelier.html">
+        <canvas id="octet-menu" width="64" height="64" aria-hidden="true"></canvas>
+        <span class="texte"><b>Entrer dans l'Atelier</b><small>Assemble ton jeu : décor, style, ennemis, but</small></span>
+        <span class="compte" id="jeux-prets"></span>
+      </a>
+
+      <a class="aventure-carte" href="jeux/aventure.html">
+        <span class="minitel-mini">3615</span>
+        <span class="texte"><b>Mode Aventure</b><small>L'histoire de Camille : 8 chapitres pour réparer Octet</small></span>
+        <span class="compte" id="fragments-menu"></span>
+      </a>
+
+      <h2 class="rubrique">Les mondes</h2>
+      <div class="mondes">
+        <button class="monde" id="jouer" data-decor="circuits" data-progres="chapitre1"><span class="num">1</span><b>Circuits</b><small>La Prise</small><i class="objet bit"></i><span class="etoiles"></span></button>
+        <a class="monde" id="jouer-immeuble" href="jeux/disjoncteurs.html" data-decor="immeuble" data-progres="disjoncteurs"><span class="num">2</span><b>Immeuble 1984</b><small>les disjoncteurs</small><i class="objet fusible"></i><span class="etoiles"></span></a>
+        <button class="monde" id="jouer-rue" data-decor="rue" data-progres="rue"><span class="num">3</span><b>Rue de Paris</b><small>les taureaux</small><i class="objet telecarte"></i><span class="etoiles"></span></button>
+        <a class="monde" id="jouer-metro" href="jeux/metro.html" data-decor="metro" data-progres="metro"><span class="num">4</span><b>Métro</b><small>le plan</small><i class="objet ticket"></i><span class="etoiles"></span></a>
+        <a class="monde" id="jouer-seine" href="jeux/traversee.html" data-decor="seine" data-progres="traversee"><span class="num">5</span><b>La Seine</b><small>la traversée</small><i class="objet bouteille"></i><span class="etoiles"></span></a>
+      </div>
+
+      <div class="bas">
+        <div class="pouvoirs">
+          <h2 class="rubrique">Pouvoirs</h2>
+          <a class="pouvoir" href="jeux/grappin.html" data-progres="grappin">Prise-grappin <span class="etoiles"></span></a>
+          <a class="pouvoir" href="jeux/traversee.html" data-progres="traversee">Aimant <span class="etoiles"></span></a>
+        </div>
+        <details class="touches">
+          <summary>Touches</summary>
+          <p><kbd>←</kbd> <kbd>→</kbd> marcher · <kbd>Espace</kbd> sauter ×2 · <kbd>X</kbd> foncer · <kbd>↓</kbd> glisser · <kbd>C</kbd> <kbd>V</kbd> <kbd>B</kbd> bits · <kbd>Échap</kbd> pause · <kbd>M</kbd> son</p>
+        </details>
+        <details>
+          <summary>Crédits</summary>
+          <p>Effets animés : pixelfx.io (https://pixelfx.io/), licence MIT, © 2026 Patch, © 2026 Hugo Duprez.</p>
+          <p>Bruitages : pixelfx.io (https://pixelfx.io/sfx/), domaine public (CC0).</p>
+          <p>Voix de Camille : Kokoro (https://huggingface.co/hexgrad/Kokoro-82M), licence Apache 2.0, voix française issue du corpus SIWIS (https://datashare.ed.ac.uk/handle/10283/2353), CC BY 4.0, voix modifiée.</p>
+          <p>3D : three.js (https://threejs.org/), licence MIT. Intros inspirées de Remotion Scenes (https://github.com/lifeprompt-team/remotion-scenes), licence MIT.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="pause" class="ecran" hidden>
+      <h2>Pause</h2>
+      <button id="reprendre">Reprendre</button>
+      <button id="recommencer" class="discret">Recommencer le niveau</button>
+      <button class="discret menu">Menu</button>
+      <p class="aide"><kbd>Échap</kbd> pause · <kbd>M</kbd> son · <kbd>R</kbd> dernière borne</p>
+    </section>
+
+    <section id="fin" class="ecran" hidden>
+      <div class="carte-fin">
+        <p class="date" id="nom-niveau"></p>
+        <h2 id="titre-fin"></h2>
+        <p class="grosses-etoiles" id="etoiles-fin" aria-label="Étoiles"></p>
+        <div class="bilan">
+          <span><i class="disquette"></i><b id="f-disq"></b><small>disquettes</small></span>
+          <span><b id="f-temps"></b><small>temps</small></span>
+          <span><b id="f-morts"></b><small id="f-morts-nom">fois touché</small></span>
+          <span id="f-taureaux-case"><b id="f-taureaux"></b><small>taureaux battus</small></span>
+        </div>
+        <p class="conseil" id="conseil"></p>
+        <p class="phrase" id="souvenir"></p>
+        <div class="choix">
+          <button id="suivant">Monde suivant →</button>
+          <button id="rejouer" class="discret">Rejouer</button>
+          <a class="bouton discret" href="jeux/atelier.html">Atelier</a>
+          <button class="discret menu">Menu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="compagnon/octet-donnees.js"></script>
+  <script src="ennemis/ennemis-donnees.js"></script>
+  <script src="mondes/rue.js"></script>
+  <script src="moteur.js"></script>
+  <script src="dessin.js"></script>
+  <script src="mondes/rue-dessin.js"></script>
+  <script src="sons.js"></script>
+  <script src="effets/effets-donnees.js"></script>
+  <script src="effets.js"></script>
+  <script src="progres.js"></script>
+  <script src="aventure-commun.js"></script>
+  <script src="jeux/atelier-regles.js"></script>
+  <script src="jeu.js"></script>
+  <script src="menu.js"></script>
+  <script src="intros.js"></script>
+  <script>
+    // (26/12) intro « lancement » avant le menu, une fois par visite (pas pendant les tests automatiques)
+    try { if (Intros.auto() && !sessionStorage.getItem('octet-intro')) { sessionStorage.setItem('octet-intro', '1'); Intros.lancement({ dossier: '.' }); } } catch (_) {}
+  </script>
+</body>
+</html>

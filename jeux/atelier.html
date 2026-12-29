@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Octet · L'Atelier</title>
+  <link rel="stylesheet" href="atelier.css">
+</head>
+<body>
+  <canvas id="toile" aria-label="L'atelier d'Octet"></canvas>
+
+  <section id="atelier" hidden>
+    <p class="etiquette">L'Atelier d'Octet</p>
+    <h1>Assemble ton jeu</h1>
+    <div id="colonnes"></div>
+    <div id="resultat">
+      <p id="compteur"></p>
+      <div id="jeu-trouve" hidden>
+        <b id="jeu-nom"></b>
+        <span id="jeu-phrase"></span>
+        <a id="jeu-lien" class="bouton" href="#">Jouer</a>
+        <span id="jeu-bientot" class="bientot">Octet construit encore cette pièce…</span>
+      </div>
+    </div>
+    <div class="choix">
+      <button id="hasard" class="discret">Au hasard</button>
+      <button id="effacer" class="discret">Tout effacer</button>
+      <a class="bouton discret" href="../index.html">Menu d'Octet</a>
+    </div>
+    <p class="pouvoirs">Pouvoirs déjà jouables : <span id="pouvoirs"></span></p>
+  </section>
+
+  <p id="legende">Un vaisseau arrive…</p>
+  <button id="bulle-octet" hidden aria-label="Comment assembler un jeu avec Octet">
+    <b>Comment assembler ?</b>
+    <span class="titre-petit">Comment assembler ?</span>
+    <ol>
+      <li>Choisis <b>une pièce dans chaque colonne</b> : décor, style, ennemis, but.</li>
+      <li>Les pièces <b class="jaune">en jaune</b> vont avec tes choix. Les grises, non.</li>
+      <li>Avec <b>les 4 pièces</b>, Octet construit ton jeu : bouton Jouer.</li>
+    </ol>
+  </button>
+  <button id="passer" class="discret">Passer l'intro</button>
+
+  <script src="../compagnon/octet-donnees.js"></script>
+  <script src="atelier-regles.js"></script>
+  <script src="atelier.js"></script>
+</body>
+</html>

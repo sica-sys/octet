@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Octet · Les disjoncteurs</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="disjoncteurs.css">
+  <link rel="stylesheet" href="../aventure-minitel.css">
+</head>
+<body>
+  <main id="scene">
+    <canvas id="jeu" width="1280" height="720" aria-label="L'immeuble de Camille, en coupe"></canvas>
+    <header id="barre" hidden>
+      <span class="pastille nom" title="Monde">2 · Immeuble</span>
+      <span class="pastille" title="Fusibles"><i class="fusible"></i><b id="nb-fus">0/4</b></span>
+      <span class="pastille" id="pastille-rare" title="Disquette rare"><i class="disquette"></i></span>
+      <span class="pastille" id="chrono" title="Temps">0:00</span>
+      <span class="pastille" title="Chocs">⚡ <b id="nb-chocs">0</b></span>
+    </header>
+    <button class="pastille" id="bouton-pause" aria-label="Pause" hidden>❚❚</button>
+
+    <section id="debut" class="ecran">
+      <p class="date">Chapitre 2 · 14 novembre 1984, la nuit</p>
+      <h1>Les disjoncteurs</h1>
+      <p>L'immeuble de Camille est dans le noir. Ramasse les <b>4 fusibles</b> pour rallumer chaque étage, puis rallume son <b>Minitel</b> au grenier.</p>
+      <ul class="bits">
+        <li><kbd>C</kbd><span><b>Couleur</b> : le court-circuit rouge disparaît… et l'échelle colorée aussi.</span></li>
+        <li><kbd>V</kbd><span><b>Gravité</b> : tout flotte, Octet vole.</span></li>
+        <li><kbd>B</kbd><span><b>Temps</b> : l'ascenseur et l'aspirateur se figent.</span></li>
+      </ul>
+      <p class="petit">Un seul bit coupé à la fois. Rappuie sur la même touche pour le rebrancher. <kbd>←</kbd><kbd>→</kbd> marcher, <kbd>↑</kbd> sauter ou monter, <kbd>Échap</kbd> pause.</p>
+      <div class="choix"><button id="jouer">Entrer dans l'immeuble</button><a class="bouton discret" href="../index.html">Menu</a></div>
+    </section>
+    <section id="pause" class="ecran" hidden>
+      <h2>Pause</h2>
+      <div class="choix"><button id="reprendre">Reprendre</button><button id="recommencer" class="discret">Recommencer</button><a class="bouton discret" href="../index.html">Menu</a></div>
+      <p class="petit"><kbd>Échap</kbd> reprendre &nbsp; <kbd>M</kbd> son</p>
+    </section>
+    <section id="fin" class="ecran" hidden>
+      <div class="carte-fin">
+        <p class="date">Chapitre 2 · Les disjoncteurs</p>
+        <h2 id="titre-fin">L'immeuble est rallumé !</h2>
+        <p class="grosses-etoiles" id="etoiles-fin" aria-label="Étoiles"></p>
+        <div class="bilan">
+          <span><i class="fusible"></i><b id="f-fus"></b><small>fusibles</small></span>
+          <span><i class="disquette"></i><b id="f-rare"></b><small>disquette rare</small></span>
+          <span><b id="f-aspi"></b><small>aspirateur</small></span>
+          <span><b id="f-temps"></b><small>temps</small></span>
+        </div>
+        <p class="conseil" id="conseil"></p>
+        <p class="souvenir" id="souvenir">Sur l'écran du Minitel, un message de Camille : « Ne l'éteins pas. Il est encore vivant. » Elle est passée par les toits.</p>
+        <div class="choix"><button id="suivant">Par les toits →</button><button id="rejouer" class="discret">Rejouer</button><a class="bouton discret" href="atelier.html">Atelier</a><a class="bouton discret" href="../index.html">Menu</a></div>
+      </div>
+    </section>
+  </main>
+  <script src="../compagnon/octet-donnees.js"></script>
+  <script src="../compagnon/mouvements-donnees.js"></script>
+  <script src="../effets/effets-donnees.js"></script>
+  <script src="../effets.js"></script>
+  <script src="../sons.js"></script>
+  <script src="../progres.js"></script>
+  <script src="../aventure-commun.js"></script>
+  <script src="disjoncteurs-regles.js"></script>
+  <script src="disjoncteurs.js"></script>
+</body>
+</html>

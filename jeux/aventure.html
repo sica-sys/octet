@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3615 OCTET · L'Aventure</title>
+  <link rel="stylesheet" href="aventure.css">
+  <link rel="stylesheet" href="../adoption.css">
+</head>
+<body>
+  <main class="minitel">
+    <header class="bandeau">
+      <a class="retour-menu" href="../index.html">◀ Retour au menu</a>
+      <b class="logo">3615 OCTET</b>
+      <span class="connexion"><i></i> CONNEXION ÉTABLIE</span>
+      <span class="date">PARIS · 14 NOV. 1984</span>
+    </header>
+
+    <div class="corps">
+      <aside class="octet">
+        <div class="ecran-octet"><canvas id="octet" width="64" height="64" aria-label="Octet"></canvas></div>
+        <p class="etiquette">FRAGMENTS D'OCTET</p>
+        <p class="fragments"><b id="nb-fragments">0</b> / 8</p>
+        <i class="jauge"><em id="jauge"></em></i>
+        <p class="etiquette">TON CODE DE RÉVEIL</p>
+        <div class="octet-cases" id="code"></div>
+        <p class="etiquette">📂 CODES TROUVÉS</p>
+        <div class="carnet-codes" id="carnet"></div>
+        <button class="adopter-discret" id="adopter" type="button" hidden title="Rouvrir la fenêtre d'adoption">🤖 adopter Octet</button>
+        <p class="explication" id="explication">Chaque chapitre fini te donne un bit. Avec les 8 bits, tu auras un octet : le code qui réveille Octet sur ton ordinateur.</p>
+      </aside>
+
+      <section class="sommaire" aria-label="Les 8 chapitres">
+        <h1>L'AVENTURE <span>· le trajet d'Octet dans Paris</span></h1>
+        <ol id="chapitres"></ol>
+      </section>
+    </div>
+
+    <footer class="touches-minitel">
+      <a class="touche" href="../index.html">SOMMAIRE</a>
+      <button class="touche" id="annulation">ANNULATION</button>
+      <span id="confirmer" hidden>Effacer toute l'aventure ? <button class="touche rouge" id="oui">OUI, EFFACER</button> <button class="touche" id="non">NON</button></span>
+      <span class="difficulte" role="group" aria-label="Difficulté">DIFFICULTÉ <button class="touche" id="facile" aria-pressed="false">FACILE</button><button class="touche" id="normal" aria-pressed="true">NORMAL</button></span>
+      <span class="aide">Clique sur un chapitre pour le jouer</span>
+    </footer>
+  </main>
+
+  <script src="../compagnon/octet-donnees.js"></script>
+  <script src="../aventure-commun.js"></script>
+  <script src="aventure.js"></script>
+</body>
+</html>
