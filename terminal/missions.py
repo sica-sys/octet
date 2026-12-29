@@ -204,7 +204,7 @@ CH4 = [
     mission("Toc toc",
             "La box du port est à l'adresse 192.168.1.1. Est-ce qu'elle répond ?",
             "Vérifie que 192.168.1.1 répond.", "ping 192.168.1.1",
-            ["ping 192.168.1.1"], lambda m: m.a_vu("0 % de perte"), ["ping"],
+            ["ping 192.168.1.1"], lambda m: m.a_vu(" 0 % de perte"), ["ping"],
             "Elle répond ! 0 % de perte, la ligne est bonne."),
     mission("Qui est là ?",
             "Quelles autres machines y a-t-il dans le port ? Attention : ça se fait seulement sur ton réseau ou un labo autorisé.",

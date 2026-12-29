@@ -5,7 +5,7 @@ Retrouve les 8 morceaux d'Octet et découvre la vérité.
 
 **▶ Jouer : https://sica-sys.github.io/octet/**
 
-Un ordinateur, un navigateur et un clavier suffisent : rien à installer. Le jeu ne se joue pas encore au doigt sur téléphone.
+Un ordinateur, un navigateur et un clavier suffisent : rien à installer. Au doigt sur téléphone, seul Terminal Quest est jouable pour l'instant.
 
 ![Octet dans le premier niveau, les Circuits](capture.png)
 
@@ -13,7 +13,7 @@ Un ordinateur, un navigateur et un clavier suffisent : rien à installer. Le jeu
 
 - **Mode Aventure** : 8 chapitres, chacun avec son style de jeu (plateforme, prise-grappin, plan de métro, traversée sous l'eau, standard téléphonique…).
 - **L'Atelier** : choisis un décor, un style, des ennemis et un but, puis joue au résultat.
-- **Terminal Quest** : apprendre les commandes Linux dans un faux terminal, sans risque pour l'ordinateur. Les codes gagnés dans l'Aventure ouvrent les dossiers de Camille.
+- **Terminal Quest** : apprendre les commandes Linux dans un faux terminal, sans risque pour l'ordinateur. Les codes gagnés dans l'Aventure ouvrent les dossiers de Camille. Il se joue dans le navigateur, même au doigt : https://sica-sys.github.io/octet/jeux/tquest.html
 - **Octet sur ton bureau** : le petit robot se promène sur ton écran (Linux).
 
 ## Touches
@@ -30,7 +30,7 @@ Un ordinateur, un navigateur et un clavier suffisent : rien à installer. Le jeu
 
 La progression reste dans ton navigateur : elle n'est jamais envoyée.
 
-## Terminal Quest et Octet sur ton bureau (Linux)
+## Terminal Quest dans un vrai terminal, et Octet sur ton bureau (Linux)
 
 ```bash
 git clone https://github.com/sica-sys/octet.git ~/octet

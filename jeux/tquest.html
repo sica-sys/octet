@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" data-tactile>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Octet · Terminal Quest</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Pixelify+Sans:wght@500;600&display=swap">
+  <link rel="stylesheet" href="tquest.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Terminal Quest</h1>
+      <div class="avance" id="avance"></div>
+      <nav>
+        <button id="menu" type="button">Chapitres</button>
+        <button id="bouton-carnet" type="button">Carnet</button>
+        <a href="../index.html">Menu d'Octet</a>
+      </nav>
+    </header>
+    <main>
+      <section class="minitel" aria-label="Terminal">
+        <div class="ecran" id="ecran">
+          <div id="chapitres" hidden></div>
+          <div id="carnet" hidden></div>
+          <div id="jeu">
+            <div id="log" aria-live="polite"></div>
+            <form id="form"><label for="saisie" id="invite"></label><input id="saisie" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form>
+          </div>
+        </div>
+        <div class="touches" id="touches"></div>
+        <p class="marque">Faux Linux : ton ordinateur ne risque rien</p>
+      </section>
+      <aside>
+        <div class="octet"><canvas id="octet" width="64" height="64" role="img" aria-label="Octet, le petit robot"></canvas><div class="bulle" id="bulle"></div></div>
+        <div class="mission" id="mission"></div>
+      </aside>
+    </main>
+  </div>
+  <script src="../compagnon/octet-donnees.js"></script>
+  <script src="../aventure-commun.js"></script>
+  <script src="tquest-donnees.js"></script>
+  <script src="tquest-monde.js"></script>
+  <script src="tquest-tests.js"></script>
+  <script src="tquest.js"></script>
+</body>
+</html>

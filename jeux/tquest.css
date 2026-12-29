@@ -1,0 +1,90 @@
+/* 🐧 Terminal Quest dans le navigateur : l'écran d'un Minitel posé dans la cave d'Octet (maquette validée par Sica le 29/12) */
+:root{color-scheme:dark;--cave:#0b2129;--mur:#123440;--trait:#2a5a68;--encre:#eaf6f5;--doux:#a5c6ca;--coque:#ecd3a4;--ombre:#cfae78;--fonce:#4a3820;--ecran:#071a21;--cyan:#5ffbee;--orange:#f2703f;--rose:#f0a8c4;--vert:#8be9a8;--rouge:#ff9a8c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+[hidden]{display:none!important}
+h1,h2{font-variant-ligatures:none}
+body{background:var(--cave);color:var(--encre);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.page{max-width:1320px;height:100%;min-height:640px;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px;padding-block:14px 18px;padding-left:max(2.5vw,16px,env(safe-area-inset-left,0px));padding-right:max(2.5vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}
+h1{font:600 32px/1.05 "Pixelify Sans",monospace;margin:0;white-space:nowrap}
+.avance{display:flex;align-items:center;gap:6px;color:var(--doux)}
+.avance i{width:26px;height:10px;border-radius:5px;background:var(--mur);border:1px solid var(--trait)}
+.avance i.fait{background:var(--vert);border-color:var(--vert)}
+.avance i.ici{background:var(--cyan);border-color:var(--cyan)}
+.avance span{margin-left:6px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;padding:6px 16px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+header nav{margin-left:auto;display:flex;gap:8px}
+header nav button,header nav a{background:none;border:1px solid var(--trait);color:var(--encre);border-radius:10px;padding:6px 14px;min-height:44px;display:grid;place-items:center;text-decoration:none}
+header nav button:hover,header nav a:hover{background:var(--mur)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:24px;min-height:0}
+.minitel{background:var(--coque);border-radius:26px 26px 18px 18px;padding:18px 18px 14px;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:12px;min-height:0;box-shadow:inset 0 3px 0 #f8e7c4,inset 0 -8px 0 var(--ombre)}
+.ecran{background:var(--ecran);border:3px solid var(--fonce);border-radius:18px;padding:16px 18px;overflow:auto;font:16px/1.55 "JetBrains Mono",monospace;overflow-wrap:anywhere;cursor:text;scrollbar-color:var(--trait) transparent}
+.ecran p{margin:0;white-space:pre-wrap}
+.u{color:var(--cyan);font-weight:700}
+.d{color:#7fc4d6}
+.err{color:var(--rouge)}
+.ok{color:var(--vert);font-weight:700}
+.info{color:var(--doux)}
+form{display:flex;align-items:baseline}
+form label{white-space:pre;flex:none}
+form input{flex:1;background:none;border:0;color:#fff;font:inherit;padding:0;caret-color:var(--cyan);outline:0}
+form input:focus-visible{outline:0}
+.touches{display:flex;flex-wrap:wrap;gap:8px}
+.touches button{background:#fbeccb;color:var(--fonce);border:1px solid #a98a55;border-bottom-width:4px;font:700 15px "JetBrains Mono",monospace;padding:4px 14px}
+.touches button:hover{background:#fff6e0}
+.touches button:active{border-bottom-width:1px;transform:translateY(3px)}
+.touches .go{background:var(--orange);border-color:#8f3412;color:#2a0d02;margin-left:auto}
+.touches .go:hover{background:#ff8a5c}
+.marque{color:var(--fonce);font-size:14px;margin:0;padding-bottom:4px}
+aside{display:grid;grid-template-rows:auto auto 1fr;gap:14px;min-height:0;overflow:auto;align-content:start}
+.octet{display:grid;justify-items:center}
+.octet canvas{width:192px;height:192px;image-rendering:pixelated;margin-block:-14px 10px}
+.bulle{background:var(--encre);color:#0c2730;border-radius:14px;padding:12px 16px;width:100%;position:relative}
+.bulle::before{content:"";position:absolute;top:-9px;left:calc(50% - 10px);border:10px solid transparent;border-top:0;border-bottom-color:var(--encre)}
+.mission{background:var(--mur);border:1px solid var(--trait);border-radius:14px;padding:14px 16px}
+h2{font:600 22px/1.15 "Pixelify Sans",monospace;margin:0 0 6px}
+.mission p{margin:0}
+.aide{margin-top:12px;padding-top:10px;border-top:1px solid var(--trait);color:var(--doux)}
+.aide code{display:block;color:var(--cyan);font:700 15px/1.6 "JetBrains Mono",monospace}
+.aide code+code{color:var(--rose);font-weight:400}
+.suite{width:100%;margin-top:12px;background:var(--vert);border:0;color:#062a14;font-weight:700}
+.liste{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.liste button{width:100%;text-align:left;background:#0d2b35;border:1px solid var(--trait);color:var(--encre);font:inherit;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:10px 14px}
+.liste button:hover:not(:disabled){border-color:var(--cyan)}
+.liste button:disabled{color:var(--doux);cursor:default}
+.liste span{color:var(--doux)}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr) 270px;gap:16px}.octet canvas{width:144px;height:144px}}
+@media(max-width:700px){
+.page{height:auto;min-height:0;gap:10px}
+h1{font-size:24px}
+header nav{order:3;width:100%;margin:0}
+header nav>*{flex:1;padding-inline:6px!important}
+header{gap:8px 14px}
+.avance{gap:4px;font-size:15px}
+.avance i{width:9px;height:9px}
+.avance span{white-space:nowrap}
+.touches .go{flex:1;margin-left:0}
+main{grid-template-columns:minmax(0,1fr);gap:12px}
+aside{order:-1;overflow:visible;gap:10px;grid-template-rows:auto}
+.octet{grid-template-columns:84px minmax(0,1fr);align-items:center;gap:10px}
+.octet canvas{width:84px;height:84px;margin:0}
+.bulle{padding:10px 12px;font-size:15px}
+.bulle::before{top:calc(50% - 10px);left:-9px;border:10px solid transparent;border-left:0;border-right-color:var(--encre)}
+.mission{padding:12px 14px}
+.minitel{padding:10px 10px 12px;border-radius:20px 20px 14px 14px}
+.ecran{height:290px;padding:12px}
+.touches button{padding:4px 11px}
+}
+.liste b{color:#fff}
+.carnet{margin:10px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px}
+.carnet dt{color:var(--cyan);font-weight:700}
+.carnet dd{margin:0}
+.carnet code{display:block;color:var(--rose);font:inherit}
+.mission a.suite{display:grid;place-items:center;min-height:44px;border-radius:10px;text-decoration:none}
+.second{width:100%;margin-top:8px;background:none;border:1px solid var(--trait);color:var(--encre)}
+.second:hover{border-color:var(--cyan)}
+.aide code{overflow-wrap:anywhere;white-space:pre-wrap}
+.aide p{margin:0 0 4px}
+@media(max-width:700px){.carnet{grid-template-columns:minmax(0,1fr);gap:2px}.carnet dd{margin-bottom:10px}}

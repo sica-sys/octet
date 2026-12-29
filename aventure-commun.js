@@ -108,6 +108,7 @@ const Aventure = (() => {
   })();
   if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', () => { relier(); surTelephone(); });
   function surTelephone() {   // écran tactile sans souris : le jeu se joue au clavier, on le dit (une fois par visite)
+    if (document.documentElement.hasAttribute('data-tactile')) return;   // cette page se joue aussi au doigt (Terminal Quest)
     try { if (!matchMedia('(hover: none) and (pointer: coarse)').matches || sessionStorage.getItem('octet-tel')) return; } catch (_) { return; }
     const b = document.createElement('div'), t = document.createElement('span'), x = document.createElement('button'); b.id = 'octet-tel'; b.setAttribute('role', 'status');
     b.style.cssText = 'position:fixed;inset:auto 0 0 0;z-index:99999;display:flex;align-items:center;gap:12px;padding:12px 16px;background:#06120e;color:#eafff6;border-top:2px solid #5ffbee;font:16px/1.4 system-ui,sans-serif';
