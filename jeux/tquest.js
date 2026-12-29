@@ -57,6 +57,7 @@
     CH.forEach((c, k) => ligne(`${k + 1}. ${c.nom}`, ouvert(k) ? `${c.cmd.replace(/ +/g, ', ')} · ${S.avance[k]}/${c.missions.length}` : `finis d'abord « ${CH[k - 1].nom} »`, () => lanceChapitre(k), !ouvert(k)));
     ligne('Défi du jour', S.defi === String(jour()) ? 'réussi aujourd\'hui' : 'une mission par jour', lanceDefi);
     ligne('Les dossiers de Camille', `${S.camille.length}/${TQ.dossiers.length} ouverts`, lanceCamille);
+    if (mode === 'chapitre' && (mi > 0 || termine)) ligne(`Recommencer « ${CH[ch].nom} »`, 'depuis la mission 1', () => lanceChapitre(ch, true));
     $('chapitres').replaceChildren(el('p', 'Choisis un chapitre', 'ok'), ul);
   }
   function pageCarnet() {
@@ -89,9 +90,9 @@
     $('log').replaceChildren(); $('saisie').value = ''; ecris(titre, 'ok'); touches(); debutMission(); montre('jeu');
     if (!S.avance[0] && mode === 'chapitre') ecris(souris ? 'Tape une commande puis Entrée, ou sers-toi des touches sous l\'écran.' : 'Sers-toi des touches sous l\'écran, ou touche la ligne pour écrire.', 'info');
   }
-  function lanceChapitre(k) {
+  function lanceChapitre(k, zero) {
     mode = 'chapitre'; ch = k; S.chapitre = k; garde();
-    const c = CH[k], debut = fini(k) ? 0 : S.avance[k], m = new Monde(c.arbre, c);
+    const c = CH[k], debut = zero || fini(k) ? 0 : S.avance[k], m = new Monde(c.arbre, c);
     c.missions.slice(0, debut).forEach(x => x.solution.forEach(l => m.executer(l)));   // on reprend là où on s'était arrêté, dans le bon dossier
     commence(m, c.missions, debut, `Chapitre ${k + 1} : ${c.nom}`);
   }
@@ -116,6 +117,8 @@
     if (mode === 'camille' && mi > 0 && !S.camille.includes(monde.ouvert)) S.camille.push(monde.ouvert);
     garde(); ecris('✓ ' + m.bravo, 'ok'); dit(m.bravo, 'content'); panneau();
   }
+  // « ls = la liste, - = une option, l = long » : chaque morceau et son sens
+  function morceaux(titre, liste) { const d = el('dl', null, 'sens'); for (const [c, quoi] of liste) d.append(el('dt', c), el('dd', quoi)); return [el('p', titre, 'sous'), d]; }
   function panneau() {
     const m = missions[mi], z = $('mission'), a = el('div', null, 'aide'); z.replaceChildren();
     if (termine) {
@@ -131,13 +134,14 @@
       z.append(el('h2', m.titre), el('p', m.but));
       if (reussi) {
         const appris = m.apprend.filter(c => TQ.carnet[c]);
-        if (appris.length) { a.append(el('p', 'Ce que tu as appris')); for (const c of appris) a.append(el('code', c), el('p', TQ.carnet[c][0])); z.append(a); }
+        if (appris.length) { a.append(el('p', 'Ce que tu as appris')); for (const c of appris) { a.append(el('code', c), el('p', TQ.carnet[c][0])); if (TQ.lire[c]) a.append(...morceaux('Comment lire une ligne', TQ.lire[c])); } z.append(a); }
         z.append(bouton(mi + 1 < missions.length || (mode === 'camille' && mi === 0) ? 'Mission suivante' : 'Terminer', suivante, 'suite'));
       } else {
         const modeles = TQ.ecrire[m.titre] ? [...TQ.ecrire[m.titre]] : m.apprend.filter(c => TQ.syntaxe[c]).slice(0, 2).map(c => [TQ.syntaxe[c], TQ.exemple[c]]);
         if (m === TQ.missionCode) modeles.push(['deverrouille CODE']);
         if (m.solution.some(x => x.startsWith('reponse'))) modeles.push([TQ.syntaxe.reponse, TQ.exemple.reponse]);
-        if (modeles.length) { a.append(el('p', 'Comment l\'écrire')); for (const [s, ex] of modeles) { a.append(el('code', s)); if (ex && ex !== s) a.append(el('code', 'ex : ' + ex, 'ex')); } z.append(a); }
+        if (modeles.length) { a.append(el('p', 'Comment l\'écrire')); for (const [s, ex] of modeles) { a.append(el('code', s)); if (ex && ex !== s) a.append(el('code', 'ex : ' + ex, 'ex')); }
+          const sens = m.apprend.flatMap(c => TQ.detail[c] || []); if (sens.length) a.append(...morceaux('Ce que ça veut dire', sens)); z.append(a); }
       }
     }
     const nb = mode === 'camille' ? 2 : missions.length;

@@ -388,6 +388,15 @@ class Monde:
         erreur = lambda s: any(l.startswith((c + ":", "bash:", "usage")) for l in s)   # une commande qui a fait une erreur ne compte pas
         return any(x == c and all(present(m, a) for m in mots) and not erreur(s) for x, a, s, _ in self.journal)
 
+    def a_montre(self, texte, c, *mots):
+        """Vrai si c'est bien la commande c (avec ces mots) qui a montré ce texte : l'ordre et le dossier comptent."""
+        essai = Monde.__new__(Monde)
+        for ligne in self.journal:
+            if any(texte in l for l in ligne[2]):
+                essai.journal = [ligne]
+                if essai.a_tape(c, *mots): return self.a_vu(texte)
+        return False
+
     def a_vu(self, texte):
         """Vrai si ce texte est apparu à l'écran."""
         return any(texte in l for _, _, s, fin in self.journal if fin for l in s)

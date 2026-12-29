@@ -88,3 +88,8 @@ aside{order:-1;overflow:visible;gap:10px;grid-template-rows:auto}
 .aide code{overflow-wrap:anywhere;white-space:pre-wrap}
 .aide p{margin:0 0 4px}
 @media(max-width:700px){.carnet{grid-template-columns:minmax(0,1fr);gap:2px}.carnet dd{margin-bottom:10px}}
+.aide .sens{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 12px;margin:0;font-size:15px;line-height:1.4}
+.aide .sous{margin-top:8px}
+@media(max-height:840px) and (min-width:701px){.octet canvas{width:150px;height:150px;margin-block:-10px 8px}}
+.sens dt{color:var(--cyan);font:700 15px/1.4 "JetBrains Mono",monospace}
+.sens dd{margin:0;color:var(--encre)}

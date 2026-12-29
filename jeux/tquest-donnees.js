@@ -150,7 +150,261 @@ const TQ = {
   "mv": "mv photo.png photos/",
   "touch": "touch notes.txt",
   "tail": "tail -n 2 journal.txt",
-  "reponse": "reponse 7"
+  "reponse": "reponse 12"
+ },
+ "detail": {
+  "pwd": [
+   [
+    "pwd",
+    "print working directory : affiche le dossier où tu es"
+   ]
+  ],
+  "ls": [
+   [
+    "ls",
+    "list : la liste"
+   ]
+  ],
+  "ls -a": [
+   [
+    "ls",
+    "list : la liste"
+   ],
+   [
+    "-",
+    "annonce une option"
+   ],
+   [
+    "a",
+    "all : tout, même les fichiers cachés"
+   ]
+  ],
+  "ls -l": [
+   [
+    "ls",
+    "list : la liste"
+   ],
+   [
+    "-",
+    "annonce une option"
+   ],
+   [
+    "l",
+    "long : avec les détails (la lettre L, pas le chiffre 1)"
+   ]
+  ],
+  "cd": [
+   [
+    "cd",
+    "change directory : change de dossier"
+   ],
+   [
+    "..",
+    "le dossier du dessus"
+   ]
+  ],
+  "cat": [
+   [
+    "cat",
+    "affiche le contenu du fichier"
+   ]
+  ],
+  "chmod": [
+   [
+    "chmod",
+    "change mode : change les droits"
+   ],
+   [
+    "u",
+    "user : toi"
+   ],
+   [
+    "+",
+    "ajoute un droit (- l'enlève)"
+   ],
+   [
+    "r w x",
+    "lire, écrire, lancer"
+   ]
+  ],
+  "./": [
+   [
+    ".",
+    "le dossier où tu es"
+   ],
+   [
+    "/",
+    "puis le nom du script à lancer"
+   ]
+  ],
+  "sudo": [
+   [
+    "sudo",
+    "fais-le en administrateur (root)"
+   ]
+  ],
+  "chown": [
+   [
+    "chown",
+    "change owner : change le propriétaire"
+   ]
+  ],
+  "head": [
+   [
+    "head",
+    "la tête : le début du fichier"
+   ],
+   [
+    "-n",
+    "number : le nombre de lignes"
+   ]
+  ],
+  "tail": [
+   [
+    "tail",
+    "la queue : la fin du fichier"
+   ],
+   [
+    "-n",
+    "number : le nombre de lignes"
+   ]
+  ],
+  "grep": [
+   [
+    "grep",
+    "cherche un mot dans du texte"
+   ],
+   [
+    "\" \"",
+    "entourent le mot cherché"
+   ]
+  ],
+  "grep -r": [
+   [
+    "grep",
+    "cherche un mot dans du texte"
+   ],
+   [
+    "-r",
+    "recursive : dans tous les sous-dossiers"
+   ]
+  ],
+  "find": [
+   [
+    "find",
+    "trouve des fichiers"
+   ],
+   [
+    ".",
+    "à partir du dossier où tu es"
+   ],
+   [
+    "-name",
+    "le nom à chercher"
+   ],
+   [
+    "*",
+    "n'importe quoi"
+   ]
+  ],
+  "wc -l": [
+   [
+    "wc",
+    "word count : compte"
+   ],
+   [
+    "-l",
+    "lines : les lignes"
+   ]
+  ],
+  "|": [
+   [
+    "|",
+    "le tuyau : donne le résultat à la commande suivante"
+   ]
+  ],
+  "ip a": [
+   [
+    "ip",
+    "les réglages du réseau"
+   ],
+   [
+    "a",
+    "address : les adresses"
+   ]
+  ],
+  "ping": [
+   [
+    "ping",
+    "envoie un petit message et attend la réponse"
+   ]
+  ],
+  "nmap": [
+   [
+    "nmap",
+    "network map : la carte du réseau"
+   ],
+   [
+    "/24",
+    "les 256 adresses du quartier"
+   ]
+  ],
+  "ssh": [
+   [
+    "ssh",
+    "secure shell : un terminal à distance"
+   ],
+   [
+    "@",
+    "« chez » : quelqu'un @ une machine"
+   ]
+  ],
+  "mkdir": [
+   [
+    "mkdir",
+    "make directory : crée un dossier"
+   ]
+  ],
+  "mv": [
+   [
+    "mv",
+    "move : déplace"
+   ]
+  ],
+  "touch": [
+   [
+    "touch",
+    "crée un fichier vide"
+   ]
+  ]
+ },
+ "lire": {
+  "ls -l": [
+   [
+    "-",
+    "au début : un fichier (d = un dossier)"
+   ],
+   [
+    "rw-",
+    "tes droits à toi : lire, écrire"
+   ],
+   [
+    "r--",
+    "puis ceux de ton groupe"
+   ],
+   [
+    "r--",
+    "puis ceux des autres"
+   ],
+   [
+    "octet",
+    "le propriétaire"
+   ],
+   [
+    "62",
+    "la taille"
+   ]
+  ]
  },
  "ecrire": {
   "Compter les visites": [
@@ -302,7 +556,7 @@ const TQ = {
     {
      "titre": "Les droits",
      "octet": "Voici mon coffre. Chaque fichier a des droits : qui peut lire, écrire, lancer. Regardons-les.",
-     "but": "Entre dans coffre et affiche les détails des fichiers.",
+     "but": "Entre d'abord dans le dossier coffre. Ensuite, affiche les détails des fichiers.",
      "indice": "cd coffre, puis ls -l. Les lettres r w x = lire, écrire, exécuter.",
      "solution": [
       "cd coffre",
@@ -794,8 +1048,8 @@ const TQ = {
    },
    "mission": {
     "titre": "Les bouteilles",
-    "octet": "Dossier 6 : Bord de Seine. Camille a jeté des messages en bouteille. Combien ? Compte les lignes, puis tape reponse suivi du nombre trouvé (ex : reponse 7).",
-    "but": "Camille a jeté des messages en bouteille. Combien ? Compte les lignes, puis tape reponse suivi du nombre trouvé (ex : reponse 7).",
+    "octet": "Dossier 6 : Bord de Seine. Camille a jeté des messages en bouteille. Combien ? Compte les lignes, puis tape reponse suivi du nombre trouvé (ex : reponse 12).",
+    "but": "Camille a jeté des messages en bouteille. Combien ? Compte les lignes, puis tape reponse suivi du nombre trouvé (ex : reponse 12).",
     "indice": "cd 6-seine, puis wc -l bouteilles.txt, puis reponse 7",
     "solution": [
      "cd 6-seine",

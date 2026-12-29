@@ -2,12 +2,12 @@
 """Fabrique jeux/tquest-donnees.js (la version navigateur) à partir de missions.py : les textes n'existent qu'à un seul endroit.
 À relancer après chaque changement dans missions.py : python3 terminal/exporte-web.py"""
 import json, os
-from missions import CARNET, SYNTAXE, EXEMPLE, ECRIRE_MISSION, CHAPITRES, DEFIS, SAC, DOSSIERS_CAMILLE, MISSION_CODE, CENTRAL
+from missions import CARNET, SYNTAXE, EXEMPLE, ECRIRE_MISSION, CHAPITRES, DEFIS, SAC, DOSSIERS_CAMILLE, MISSION_CODE, CENTRAL, DETAIL, LIRE
 
 ICI = os.path.dirname(os.path.realpath(__file__))
 sans_test = lambda m: {k: v for k, v in m.items() if k != "test"}   # les vérifications sont dans jeux/tquest-tests.js
 donnees = {
-    "carnet": CARNET, "syntaxe": SYNTAXE, "exemple": EXEMPLE, "ecrire": ECRIRE_MISSION, "sac": SAC, "central": CENTRAL,
+    "carnet": CARNET, "syntaxe": SYNTAXE, "exemple": EXEMPLE, "detail": DETAIL, "lire": LIRE, "ecrire": ECRIRE_MISSION, "sac": SAC, "central": CENTRAL,
     "chapitres": [{**c, "missions": [sans_test(m) for m in c["missions"]]} for c in CHAPITRES],
     "defis": [sans_test(m) for m in DEFIS],
     "dossiers": [{**d, "mission": sans_test(d["mission"])} for d in DOSSIERS_CAMILLE],

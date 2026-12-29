@@ -6,7 +6,7 @@ import os, sys, json, time, select, termios, tty, signal, shutil, re, datetime, 
 ICI = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, ICI)
 from monde import Monde
-from missions import CARNET, SYNTAXE, EXEMPLE, ECRIRE_MISSION, CHAPITRES, DEFIS, SAC, DOSSIERS_CAMILLE, MISSION_CODE, monde_camille
+from missions import CARNET, SYNTAXE, EXEMPLE, DETAIL, LIRE, ECRIRE_MISSION, CHAPITRES, DEFIS, SAC, DOSSIERS_CAMILLE, MISSION_CODE, monde_camille
 from titre import NEON_T, NEON_Q, PETIT
 
 SAUVE = os.environ.get("TQUEST_SAUVE") or os.path.expanduser("~/.local/share/octet/terminal-quest.json")
@@ -590,8 +590,13 @@ class Jeu:
             for syn, ex in modeles:
                 syntaxes += [("", l) for l in coupe(syn, pw - 4)]
                 if ex: syntaxes += [("ex", l) for l in coupe("ex : " + ex, pw - 4)]
-            besoin_bas = len(but) + 3 + (4 if m["apprend"] else 0) + (len(syntaxes) + 1 if syntaxes else 0) + 4
-            if oc and h - 3 - besoin_bas - len(parole) - 2 >= 15:
+            # (29/12) à côté : ce que veut dire chaque morceau (ls = la liste, - = une option…) ; une fois réussi : comment lire le résultat
+            en_lignes = lambda dico: [(c if j == 0 else "", l) for a in m["apprend"] for c, quoi in dico.get(a, []) for j, l in enumerate(coupe(quoi, pw - 11))]
+            lire, detail = en_lignes(LIRE), en_lignes(DETAIL)
+            haut_sens = max(len(lire), len(detail))   # la place du plus grand des deux : Octet ne disparaît pas quand on réussit
+            lire = lire if s.reussi else []; sens = lire or detail
+            besoin_bas = (haut_sens + 2 if sens else 0) + len(but) + 3 + (4 if m["apprend"] else 0) + (len(syntaxes) + 1 if syntaxes else 0) + 4
+            if oc and h - 3 - besoin_bas - len(coupe(s.parole, pw - 4)) - 2 >= 13:
                 e.colle(yy, x0 + (pw - 28) // 2, oc); yy += 14
             hb = len(coupe(s.parole, pw - 4)) + 2
             e.boite(yy, x0, hb, pw, ROSE, "Octet", ROSE, epais=True)
@@ -611,6 +616,11 @@ class Jeu:
                     e.ecrit(yy, x0 + 1, "COMMENT L'ÉCRIRE", (GRIS, None, True))
                     for j, (genre, l) in enumerate(syntaxes): e.ecrit(yy + 1 + j, x0 + 2, l, (ROSE, None, False) if genre else (CLAIR, None, True))
                     yy += len(syntaxes) + 2
+            if sens and yy + len(sens) + 1 < h - 3:
+                e.ecrit(yy, x0 + 1, "COMMENT LIRE UNE LIGNE" if lire else "CE QUE ÇA VEUT DIRE", (GRIS, None, True))
+                for j, (c, l) in enumerate(sens):
+                    e.ecrit(yy + 1 + j, x0 + 2, c, (CLAIR, None, True)); e.ecrit(yy + 1 + j, x0 + 9, l, (TEXTE, None, False))
+                yy += len(sens) + 2
             if s.reussi: e.ecrit(yy, x0 + 1, "✓ Réussi ! Entrée pour la suite", (VERT, None, True), pw - 2)
         s.barre(e, w, h, [("Entrée", "valider"), ("Tab", "compléter"), ("↑ ↓", "historique"), ("indice", "si tu bloques"),
                           ("aide", "les commandes"), ("Échap", "menu")])

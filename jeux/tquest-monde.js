@@ -122,6 +122,8 @@ const { Monde, mondeCamille } = (() => {
       const erreur = s => s.some(l => l.startsWith(c + ':') || l.startsWith('bash:') || l.startsWith('usage'));
       return this.journal.some(([x, args, s]) => x === c && cherches.every(m => present(m, args)) && !erreur(s));
     }
+    // vrai si c'est bien la commande c (avec ces mots) qui a montré ce texte : l'ordre et le dossier comptent
+    aMontre(t, c, ...cherches) { return this.aVu(t) && this.journal.some(j => j[2].some(l => l.includes(t)) && Monde.prototype.aTape.call({ journal: [j] }, c, ...cherches)); }
     aVu(t) { return this.journal.some(([, , s, fin]) => fin && s.some(l => l.includes(t))); }
   }
 
