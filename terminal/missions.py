@@ -11,6 +11,12 @@ SYNTAXE = {
 # missions où il faut combiner : le modèle complet à recopier (titre de la mission → [(syntaxe, exemple)])
 ECRIRE_MISSION = {
     "Compter les visites": [('grep "MOT" FICHIER | wc -l', 'grep "pomme" liste.txt | wc -l')],
+    # (29/12, trouvé par Sica) l'aide doit parler du droit demandé par la mission : r pour lire, x pour lancer
+    "Lire le secret": [("chmod +DROIT FICHIER", "chmod +r photo.txt")],
+    "Le premier dessin": [("chmod +DROIT FICHIER", "chmod +r photo.txt")],
+    "Lancer le script": [("chmod +DROIT FICHIER", "chmod +x jouer.sh"), ("./SCRIPT", "./jouer.sh")],
+    "Qui est là ?": [("nmap RÉSEAU/24", "nmap 10.0.0.0/24")],
+    "Les portes du phare": [("nmap ADRESSE", "nmap 10.0.0.5")],
 }
 
 # Un exemple à recopier et adapter, toujours sur D'AUTRES fichiers que ceux de la mission (on ne donne pas la réponse).
@@ -31,10 +37,10 @@ DETAIL = {
     "ls -l": [("ls", "list : la liste"), ("-", "annonce une option"), ("l", "long : avec les détails (la lettre L, pas le chiffre 1)")],
     "cd": [("cd", "change directory : change de dossier"), ("..", "le dossier du dessus")],
     "cat": [("cat", "affiche le contenu du fichier")],
-    "chmod": [("chmod", "change mode : change les droits"), ("u", "user : toi"), ("+", "ajoute un droit (- l'enlève)"), ("r w x", "lire, écrire, lancer")],
+    "chmod": [("ch", "change : changer"), ("mod", "mode : les droits"), ("+", "ajoute un droit (- l'enlève)"), ("r", "read : lire"), ("w", "write : écrire"), ("x", "execute : lancer")],
     "./": [(".", "le dossier où tu es"), ("/", "puis le nom du script à lancer")],
     "sudo": [("sudo", "fais-le en administrateur (root)")],
-    "chown": [("chown", "change owner : change le propriétaire")],
+    "chown": [("ch", "change : changer"), ("own", "owner : le propriétaire")],
     "head": [("head", "la tête : le début du fichier"), ("-n", "number : le nombre de lignes")],
     "tail": [("tail", "la queue : la fin du fichier"), ("-n", "number : le nombre de lignes")],
     "grep": [("grep", "cherche un mot dans du texte"), ('" "', "entourent le mot cherché")],
@@ -49,6 +55,21 @@ DETAIL = {
     "mkdir": [("mkdir", "make directory : crée un dossier")],
     "mv": [("mv", "move : déplace")],
     "touch": [("touch", "crée un fichier vide")],
+    # par mission (titre), quand il faut parler de plusieurs commandes
+    "Lancer le script": [("+", "ajoute un droit"), ("x", "execute : lancer"), (".", "le dossier où tu es"), ("/", "puis le nom du script")],
+    "Les portes du phare": [("nmap", "une seule adresse : montre ses portes (ports)")],
+}
+# Ce qu'Octet dit quand on se trompe de peu : titre → [(ce qui a été tapé, conseil)]. Motifs lus pareil par Python et JavaScript.
+CONSEILS = {
+    "Les droits": [(r"^ls +-\S*l", "Là, tu vois le dossier coffre, mais pas ce qu'il y a dedans. Entre d'abord dedans avec cd.")],
+    "Lire le secret": [(r"chmod.*(ouvrir|tresor)", "Presque ! Mais le fichier à lire, c'est secret.txt."),
+                       (r"chmod +[ugoa]*[+=][wx]*r[wx]* +secret", "C'est bon, tu as le droit r ! Maintenant, lis secret.txt."),
+                       (r"chmod +[ugoa]*[+=][rw]*x", "x donne le droit de lancer. Pour lire, il faut une autre lettre : r.")],
+    "Lancer le script": [(r"chmod.*(secret|tresor)", "Presque ! Mais le script à lancer, c'est ouvrir.sh."),
+                         (r"chmod +[ugoa]*[+=][rw]*x[rw]* +ouvrir", "C'est bon, tu as le droit x ! Maintenant, lance-le avec ./ devant son nom."),
+                         (r"chmod +[ugoa]*[+=][rw]+ ", "Pour lancer un script, il faut la lettre x."), (r"^(sh |bash )?ouvrir\.sh", "Mets ./ devant : ça veut dire « ici, dans ce dossier ».")],
+    "Le premier dessin": [(r"chmod +[ugoa]*[+=][wx]*r[wx]* +dessin", "C'est bon, tu as le droit r ! Maintenant, lis dessin.txt."),
+                          (r"chmod +[ugoa]*[+=][rw]*x", "x donne le droit de lancer. Pour lire, il faut une autre lettre : r.")],
 }
 # Comment lire ce que la commande affiche (montré une fois la mission réussie).
 LIRE = {
@@ -146,8 +167,8 @@ CH2 = [
     mission("Lire le secret",
             "Mon secret.txt ne se laisse pas lire... il manque le r !",
             "Donne-toi le droit de lire secret.txt, puis lis-le.",
-            "chmod u+r secret.txt (u = toi, + = ajouter, r = lire), puis cat secret.txt",
-            ["chmod u+r secret.txt", "cat secret.txt"], lambda m: m.a_vu("peur des aimants"), ["chmod"],
+            "chmod +r secret.txt (+ = ajouter, r = lire), puis cat secret.txt",
+            ["chmod +r secret.txt", "cat secret.txt"], lambda m: m.a_vu("peur des aimants"), ["chmod"],
             "Chut ! Ne le répète pas aux aimants."),
     mission("Lancer le script",
             "ouvrir.sh est un petit programme. Mais il n'a pas le droit d'être lancé.",
@@ -314,8 +335,8 @@ DOSSIERS_CAMILLE = [
     dossier(3, "CRAYON-8", "Premier dessin d'Octet", "3-dessin",
             {"dessin.txt": ("   .---.\n  | o o |   OCTET v0.1\n  |  -  |   (dessiné le 20 sept.)\n   '---'\n    |_|", "-w-------")},
             "Le premier dessin", "Le dessin ne se laisse pas lire : il manque le droit r.",
-            "cd 3-dessin, puis chmod u+r dessin.txt, puis cat dessin.txt",
-            ["cd 3-dessin", "chmod u+r dessin.txt", "cat dessin.txt"], lambda m: m.a_vu("OCTET v0.1"), ["chmod"],
+            "cd 3-dessin, puis chmod +r dessin.txt, puis cat dessin.txt",
+            ["cd 3-dessin", "chmod +r dessin.txt", "cat dessin.txt"], lambda m: m.a_vu("OCTET v0.1"), ["chmod"],
             "C'est moi ! Enfin... la toute première version."),
     dossier(4, "ECOLE-11", "Rue de l'école", "4-ecole",
             {"cahier.txt": "\n".join(["Dictée du 4 oct. : les feuilles tombent.", "Récré : on a joué aux billes.", "Calcul : 12 x 8 = 96.",

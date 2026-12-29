@@ -31,6 +31,12 @@
       charge('../compagnon/mouvements-donnees.js').then(() => charge('../adoption.js')).then(() => window.Adoption?.proposer(document.body, '..', Aventure.avecProgres('camille.html')));
     };
     $('carnet').replaceChildren(...Aventure.DOSSIERS.map(d => { const x = document.createElement('span'); x.textContent = Aventure.fini(d.n) ? d.code : '·····'; if (!Aventure.fini(d.n)) x.className = 'vide'; return x; }));   // les codes des dossiers de Camille (sans dire à quoi ils servent)
+    // (29/12, idée de Sica) Terminal Quest, là où servent les codes : fermé tant qu'aucun chapitre n'est fini
+    const t = $('terminal'), n = Aventure.DOSSIERS.filter(d => Aventure.fini(d.n)).length;
+    t.classList.toggle('ferme', !n); $('terminal-nom').textContent = n ? 'TERMINAL QUEST ▸' : '🔒 TERMINAL QUEST';
+    $('terminal-info').textContent = n ? `${n} code${n > 1 ? 's' : ''} à essayer` : 'Il te manque un premier code';
+    if (n) { t.href = Aventure.avecProgres('tquest.html') + '#camille'; t.removeAttribute('role'); t.removeAttribute('tabindex'); t.onclick = null; }
+    else { t.removeAttribute('href'); t.setAttribute('role', 'button'); t.tabIndex = 0; t.onclick = () => { $('terminal-info').textContent = 'Finis un chapitre de l\'aventure pour l\'ouvrir'; }; t.onkeydown = e => { if (!t.href && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); t.onclick(); } }; }
     $('code').replaceChildren(...[...code].map(b => { const s = document.createElement('span'); s.textContent = b === '·' ? '?' : b; if (b === '·') s.className = 'vide'; return s; }));
     if (f === 8) {
       const n = parseInt(code, 2);

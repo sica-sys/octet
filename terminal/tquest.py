@@ -6,7 +6,7 @@ import os, sys, json, time, select, termios, tty, signal, shutil, re, datetime, 
 ICI = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, ICI)
 from monde import Monde
-from missions import CARNET, SYNTAXE, EXEMPLE, DETAIL, LIRE, ECRIRE_MISSION, CHAPITRES, DEFIS, SAC, DOSSIERS_CAMILLE, MISSION_CODE, monde_camille
+from missions import CARNET, SYNTAXE, EXEMPLE, DETAIL, LIRE, CONSEILS, ECRIRE_MISSION, CHAPITRES, DEFIS, SAC, DOSSIERS_CAMILLE, MISSION_CODE, monde_camille
 from titre import NEON_T, NEON_Q, PETIT
 
 SAUVE = os.environ.get("TQUEST_SAUVE") or os.path.expanduser("~/.local/share/octet/terminal-quest.json")
@@ -259,6 +259,9 @@ class Jeu:
             s.log.append(("err" if erreur else "sortie", l))
         if sortie and "introuvable" in sortie[-1]: s.dit(f"Je ne connais pas « {mot} ». Tape aide pour la liste, ou indice si tu bloques.", "regarde")
         if m["test"](s.monde): s.gagne(m)
+        else:   # presque : Octet dit ce qui manque
+            conseil = next((c for motif, c in CONSEILS.get(m["titre"], []) if re.search(motif, ligne)), None)
+            if conseil: s.dit(conseil, "examine")
 
     def gagne(s, m):
         s.reussi = True
@@ -591,7 +594,7 @@ class Jeu:
                 syntaxes += [("", l) for l in coupe(syn, pw - 4)]
                 if ex: syntaxes += [("ex", l) for l in coupe("ex : " + ex, pw - 4)]
             # (29/12) à côté : ce que veut dire chaque morceau (ls = la liste, - = une option…) ; une fois réussi : comment lire le résultat
-            en_lignes = lambda dico: [(c if j == 0 else "", l) for a in m["apprend"] for c, quoi in dico.get(a, []) for j, l in enumerate(coupe(quoi, pw - 11))]
+            en_lignes = lambda dico: [(c if j == 0 else "", l) for a in ([m["titre"]] if m["titre"] in dico else m["apprend"]) for c, quoi in dico.get(a, []) for j, l in enumerate(coupe(quoi, pw - 11))]
             lire, detail = en_lignes(LIRE), en_lignes(DETAIL)
             haut_sens = max(len(lire), len(detail))   # la place du plus grand des deux : Octet ne disparaît pas quand on réussit
             lire = lire if s.reussi else []; sens = lire or detail

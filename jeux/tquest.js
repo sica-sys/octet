@@ -84,6 +84,33 @@
       t('Compléter', complete), t('Indice', () => { indice(); }), t('Envoi', valide, 'go'));
   }
 
+  // ---------- les 8 photos de Camille : floues sous cadenas, nettes quand le code est tapé. Son histoire et sa voix sont sur SA page.
+  const photoOuverte = d => S.camille.includes(d.code) || monde.ouvert === d.code;
+  const chezCamille = d => `${Aventure.avecProgres('camille.html', 'plus')}&tq=${TQ.dossiers.filter(x => S.camille.includes(x.code)).map(x => x.n).join('')}#${d.n}`;
+  const lien = (t, url, c) => { const a = el('a', t, c); a.href = url; return a; };
+  function photo(d, ouverte) {
+    const f = el('figure', null, 'photo' + (ouverte ? '' : ' ferme')), cv = el('canvas');
+    Photos.tirage(cv, d.n - 1); f.append(cv, el('figcaption', ouverte ? d.nom : '???')); return f;
+  }
+  function album() {
+    $('album').hidden = mode !== 'camille'; if (mode !== 'camille') return;
+    const grille = el('div', null, 'grille');
+    for (const d of TQ.dossiers) {
+      const o = photoOuverte(d), lue = S.camille.includes(d.code), m = lue ? lien(null, chezCamille(d), 'mini') : el('span', null, 'mini' + (o ? '' : ' cadenas'));
+      m.title = lue ? `Écouter Camille : ${d.nom}` : o ? 'Finis sa mission pour écouter Camille' : `Photo ${d.n} : il te faut son code`;
+      if (lue) m.setAttribute('aria-label', m.title); m.append(photo(d, o)); grille.append(m);
+    }
+    $('album').replaceChildren(el('h2', `Photos de Camille : ${TQ.dossiers.filter(photoOuverte).length} sur 8`), grille);
+  }
+  function revele(d) { const f = photo(d, true); f.classList.add('grande'); $('log').append(f); bas(); }
+
+  // le bilan d'un chapitre : ses commandes, et ce que fait celle qu'on touche
+  function commandes(liste) {
+    const z = el('div', null, 'aide'), rang = el('div', null, 'puces'), quoi = el('p'), ex = el('code', null, 'ex');
+    const choisit = c => { for (const b of rang.children) b.setAttribute('aria-pressed', b.textContent === c); quoi.textContent = TQ.carnet[c][0]; ex.textContent = 'ex : ' + TQ.carnet[c][1]; };
+    rang.append(...liste.map(c => bouton(c, () => choisit(c)))); z.append(el('p', 'Tu as appris :'), rang, quoi, ex); choisit(liste[0]); return z;
+  }
+
   // ---------- les missions
   function commence(m, liste, debut, titre) {
     monde = m; missions = liste; mi = debut; termine = false; hist = []; hi = 0;
@@ -123,12 +150,16 @@
     const m = missions[mi], z = $('mission'), a = el('div', null, 'aide'); z.replaceChildren();
     if (termine) {
       const suite = mode === 'chapitre' && CH[ch + 1];
-      if (mode === 'chapitre') { z.append(el('h2', `« ${CH[ch].nom} » : terminé`), el('p', `${S.carnet.length} commandes dans ton carnet.`)); }
+      if (mode === 'chapitre') { z.append(el('h2', `« ${CH[ch].nom} » : terminé`), commandes([...new Set(CH[ch].missions.flatMap(x => x.apprend))].filter(c => TQ.carnet[c]))); }
       else if (mode === 'defi') z.append(el('h2', 'Défi réussi'), el('p', 'Un nouveau défi t\'attend demain.'));
-      else z.append(el('h2', 'Dossier lu'), el('p', `${S.camille.length} dossiers ouverts sur ${TQ.dossiers.length}.`));
+      else {
+        const d = TQ.dossiers.find(x => x.code === monde.ouvert);
+        z.append(el('h2', `« ${d.nom} » : ouvert`), el('p', 'Camille a écrit quelque chose au dos de la photo.'), lien('Écouter Camille ▸', chezCamille(d), 'suite'));
+      }
       if (suite) z.append(bouton(`Chapitre ${ch + 2} : ${suite.nom}`, () => lanceChapitre(ch + 1), 'suite'));
-      else if (mode === 'camille' && S.camille.length < TQ.dossiers.length) z.append(bouton('Ouvrir un autre dossier', lanceCamille, 'suite'));
+      else if (mode === 'camille' && S.camille.length < TQ.dossiers.length) z.append(bouton('Ouvrir un autre dossier', lanceCamille, 'second'));
       else if (mode === 'chapitre') z.append(bouton('Les dossiers de Camille', lanceCamille, 'suite'));
+      if (mode === 'chapitre') z.append(bouton(`Voir mes ${S.carnet.length} commandes`, () => montre('carnet'), 'second'));
       z.append(bouton('Tous les chapitres', () => montre('chapitres'), 'second'));
     } else {
       z.append(el('h2', m.titre), el('p', m.but));
@@ -141,9 +172,10 @@
         if (m === TQ.missionCode) modeles.push(['deverrouille CODE']);
         if (m.solution.some(x => x.startsWith('reponse'))) modeles.push([TQ.syntaxe.reponse, TQ.exemple.reponse]);
         if (modeles.length) { a.append(el('p', 'Comment l\'écrire')); for (const [s, ex] of modeles) { a.append(el('code', s)); if (ex && ex !== s) a.append(el('code', 'ex : ' + ex, 'ex')); }
-          const sens = m.apprend.flatMap(c => TQ.detail[c] || []); if (sens.length) a.append(...morceaux('Ce que ça veut dire', sens)); z.append(a); }
+          const sens = TQ.detail[m.titre] || m.apprend.flatMap(c => TQ.detail[c] || []); if (sens.length) a.append(...morceaux('Ce que ça veut dire', sens)); z.append(a); }
       }
     }
+    album();
     const nb = mode === 'camille' ? 2 : missions.length;
     $('avance').replaceChildren(...Array.from({ length: nb }, (_, k) => el('i', null, termine || k < mi || (k === mi && reussi) ? 'fait' : k === mi ? 'ici' : '')), el('span', termine ? 'Terminé' : `Mission ${mi + 1} sur ${nb}`));
     $('invite').replaceChildren(...invite());
@@ -163,10 +195,15 @@
     if (mot === 'clear') return $('log').replaceChildren();
     if (mot === 'indice') return indice();
     if (mot === 'aide' || mot === 'help') { ecris('Commandes du jeu : ' + Monde.commandes.join('  '), 'info'); return ecris('Spéciales : aide  indice  carnet  menu. Tab complète les noms, ↑ ↓ rappellent les commandes.', 'info'); }
-    const s = monde.executer(l);
+    const avant = monde.ouvert, s = monde.executer(l);
     for (const x of s) ecris(x, ERREURS.some(e => x.includes(e)) ? 'err' : '');
+    if (monde.ouvert && monde.ouvert !== avant) revele(TQ.dossiers.find(d => d.code === monde.ouvert));   // le cadenas a sauté : la photo tombe sur l'écran
     if (s.length && s[s.length - 1].includes('introuvable')) dit(`Je ne connais pas « ${mot} ». Tape aide pour la liste, ou indice si tu bloques.`, 'regarde');
-    if (!termine && REUSSI[missions[mi].titre](monde)) gagne();
+    if (!termine && !reussi) {
+      const m = missions[mi];
+      if (REUSSI[m.titre](monde)) gagne();
+      else { const c = (TQ.conseils[m.titre] || []).find(([motif]) => new RegExp(motif).test(l)); if (c) dit(c[1], 'examine'); }   // presque : Octet dit ce qui manque
+    }
     $('invite').replaceChildren(...invite()); bas();
   }
   function complete() {

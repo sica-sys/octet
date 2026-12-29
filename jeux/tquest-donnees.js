@@ -211,20 +211,28 @@ const TQ = {
   ],
   "chmod": [
    [
-    "chmod",
-    "change mode : change les droits"
+    "ch",
+    "change : changer"
    ],
    [
-    "u",
-    "user : toi"
+    "mod",
+    "mode : les droits"
    ],
    [
     "+",
     "ajoute un droit (- l'enlève)"
    ],
    [
-    "r w x",
-    "lire, écrire, lancer"
+    "r",
+    "read : lire"
+   ],
+   [
+    "w",
+    "write : écrire"
+   ],
+   [
+    "x",
+    "execute : lancer"
    ]
   ],
   "./": [
@@ -245,8 +253,12 @@ const TQ = {
   ],
   "chown": [
    [
-    "chown",
-    "change owner : change le propriétaire"
+    "ch",
+    "change : changer"
+   ],
+   [
+    "own",
+    "owner : le propriétaire"
    ]
   ],
   "head": [
@@ -376,6 +388,30 @@ const TQ = {
     "touch",
     "crée un fichier vide"
    ]
+  ],
+  "Lancer le script": [
+   [
+    "+",
+    "ajoute un droit"
+   ],
+   [
+    "x",
+    "execute : lancer"
+   ],
+   [
+    ".",
+    "le dossier où tu es"
+   ],
+   [
+    "/",
+    "puis le nom du script"
+   ]
+  ],
+  "Les portes du phare": [
+   [
+    "nmap",
+    "une seule adresse : montre ses portes (ports)"
+   ]
   ]
  },
  "lire": {
@@ -406,11 +442,95 @@ const TQ = {
    ]
   ]
  },
+ "conseils": {
+  "Les droits": [
+   [
+    "^ls +-\\S*l",
+    "Là, tu vois le dossier coffre, mais pas ce qu'il y a dedans. Entre d'abord dedans avec cd."
+   ]
+  ],
+  "Lire le secret": [
+   [
+    "chmod.*(ouvrir|tresor)",
+    "Presque ! Mais le fichier à lire, c'est secret.txt."
+   ],
+   [
+    "chmod +[ugoa]*[+=][wx]*r[wx]* +secret",
+    "C'est bon, tu as le droit r ! Maintenant, lis secret.txt."
+   ],
+   [
+    "chmod +[ugoa]*[+=][rw]*x",
+    "x donne le droit de lancer. Pour lire, il faut une autre lettre : r."
+   ]
+  ],
+  "Lancer le script": [
+   [
+    "chmod.*(secret|tresor)",
+    "Presque ! Mais le script à lancer, c'est ouvrir.sh."
+   ],
+   [
+    "chmod +[ugoa]*[+=][rw]*x[rw]* +ouvrir",
+    "C'est bon, tu as le droit x ! Maintenant, lance-le avec ./ devant son nom."
+   ],
+   [
+    "chmod +[ugoa]*[+=][rw]+ ",
+    "Pour lancer un script, il faut la lettre x."
+   ],
+   [
+    "^(sh |bash )?ouvrir\\.sh",
+    "Mets ./ devant : ça veut dire « ici, dans ce dossier »."
+   ]
+  ],
+  "Le premier dessin": [
+   [
+    "chmod +[ugoa]*[+=][wx]*r[wx]* +dessin",
+    "C'est bon, tu as le droit r ! Maintenant, lis dessin.txt."
+   ],
+   [
+    "chmod +[ugoa]*[+=][rw]*x",
+    "x donne le droit de lancer. Pour lire, il faut une autre lettre : r."
+   ]
+  ]
+ },
  "ecrire": {
   "Compter les visites": [
    [
     "grep \"MOT\" FICHIER | wc -l",
     "grep \"pomme\" liste.txt | wc -l"
+   ]
+  ],
+  "Lire le secret": [
+   [
+    "chmod +DROIT FICHIER",
+    "chmod +r photo.txt"
+   ]
+  ],
+  "Le premier dessin": [
+   [
+    "chmod +DROIT FICHIER",
+    "chmod +r photo.txt"
+   ]
+  ],
+  "Lancer le script": [
+   [
+    "chmod +DROIT FICHIER",
+    "chmod +x jouer.sh"
+   ],
+   [
+    "./SCRIPT",
+    "./jouer.sh"
+   ]
+  ],
+  "Qui est là ?": [
+   [
+    "nmap RÉSEAU/24",
+    "nmap 10.0.0.0/24"
+   ]
+  ],
+  "Les portes du phare": [
+   [
+    "nmap ADRESSE",
+    "nmap 10.0.0.5"
    ]
   ]
  },
@@ -571,9 +691,9 @@ const TQ = {
      "titre": "Lire le secret",
      "octet": "Mon secret.txt ne se laisse pas lire... il manque le r !",
      "but": "Donne-toi le droit de lire secret.txt, puis lis-le.",
-     "indice": "chmod u+r secret.txt (u = toi, + = ajouter, r = lire), puis cat secret.txt",
+     "indice": "chmod +r secret.txt (+ = ajouter, r = lire), puis cat secret.txt",
      "solution": [
-      "chmod u+r secret.txt",
+      "chmod +r secret.txt",
       "cat secret.txt"
      ],
      "apprend": [
@@ -971,10 +1091,10 @@ const TQ = {
     "titre": "Le premier dessin",
     "octet": "Dossier 3 : Premier dessin d'Octet. Le dessin ne se laisse pas lire : il manque le droit r.",
     "but": "Le dessin ne se laisse pas lire : il manque le droit r.",
-    "indice": "cd 3-dessin, puis chmod u+r dessin.txt, puis cat dessin.txt",
+    "indice": "cd 3-dessin, puis chmod +r dessin.txt, puis cat dessin.txt",
     "solution": [
      "cd 3-dessin",
-     "chmod u+r dessin.txt",
+     "chmod +r dessin.txt",
      "cat dessin.txt"
     ],
     "apprend": [

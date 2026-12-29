@@ -76,3 +76,9 @@ a.chap:hover, a.chap:focus-visible { border-color: #ffd65a; background: #0b2414;
 /* (26/12) le petit bouton pour rouvrir l'adoption : discret, sous les codes */
 .adopter-discret { align-self: center; margin-top: 4px; padding: 2px 10px; border: 1px dashed #2d6b44; border-radius: 999px; background: transparent; color: #6fbf8a; font: 600 11px "DejaVu Sans Mono", monospace; cursor: pointer; opacity: .7; transition: opacity .2s, color .2s; }
 .adopter-discret:hover, .adopter-discret:focus-visible { opacity: 1; color: #ffd65a; border-color: #ffd65a; outline: none; }
+
+/* (29/12) Terminal Quest sous les codes trouvés : jaune quand il est ouvert, en pointillés avec un cadenas sinon */
+.terminal { display: grid; gap: 1px; margin: 12px 0; padding: 9px 14px; border-radius: 8px; background: #ffd35a; color: #06120c; text-decoration: none; cursor: pointer; }
+.terminal b { font-size: 15px; letter-spacing: .06em; } .terminal small { font-size: 13px; }
+.terminal:hover, .terminal:focus-visible { outline: 2px solid #eafff2; outline-offset: 2px; }
+.terminal.ferme { background: none; border: 1px dashed #3fae6c; color: #8fdcab; }
