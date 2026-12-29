@@ -109,6 +109,11 @@ aside{order:-1;overflow:visible;gap:10px;grid-template-rows:auto}
 .mini .photo{padding-bottom:12px}
 a.mini:hover{transform:scale(1.06)}
 .cadenas::after{content:"🔒";position:absolute;inset:0 0 8px;display:grid;place-items:center;font-size:18px}
+.promesse{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 14px;align-items:center}
+.promesse p:first-child{color:var(--encre);font-weight:700}
+.promesse .mini .photo{padding:6px 6px 14px}
+.promesse .cadenas::after{font-size:24px}
+.promesse .second{grid-column:1/-1}
 .puces{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .puces button{background:#0d2b35;border:1px solid var(--trait);color:var(--cyan);font:700 15px "JetBrains Mono",monospace;padding:4px 12px}
 .puces button[aria-pressed=true]{background:var(--cyan);color:#06222b;border-color:var(--cyan)}
@@ -119,3 +124,5 @@ a.mini:hover{transform:scale(1.06)}
 @keyframes developpe{0%,15%{filter:blur(9px) brightness(.35)}}
 }
 @media(max-width:700px){.grille{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.mini .photo{padding:2px 2px 5px}.cadenas::after{font-size:13px;inset:0 0 4px}.grande{width:190px}}
+@media(max-height:1000px) and (min-width:701px){.bilan .octet canvas{width:128px;height:128px;margin-block:-8px 6px}}
+@media(max-height:840px) and (min-width:701px){.bilan .octet canvas{width:96px;height:96px;margin-block:-6px 4px}.bilan .bulle{padding-block:6px}.bilan .mission>.second:last-child{display:none}.bilan .puces button{min-height:36px}.bilan h2{margin-bottom:4px}}

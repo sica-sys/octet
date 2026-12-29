@@ -104,6 +104,14 @@
   }
   function revele(d) { const f = photo(d, true); f.classList.add('grande'); $('log').append(f); bas(); }
 
+  // (29/12) fin de chapitre : la prochaine photo de Camille, floue, pour donner envie d'aller chercher son code (d'abord une dont on a déjà le code)
+  function promesse(avecBouton) {
+    const reste = TQ.dossiers.filter(d => !S.camille.includes(d.code)), pret = reste.find(d => Aventure.fini(d.n)), d = pret || reste[0]; if (!d) return [];
+    const z = el('div', null, 'aide promesse'), cadre = el('div', null, 'mini cadenas'), mots = el('div'); cadre.append(photo(d, false));
+    mots.append(el('p', 'Camille a caché une photo.'), el('p', pret ? `Tu as déjà son code : ${d.code}` : 'Il te faut son code : finis un chapitre de l\'Aventure.'));
+    z.append(cadre, mots); if (avecBouton) z.append(bouton('Ouvrir ses dossiers ▸', lanceCamille, 'second')); return [z];
+  }
+
   // le bilan d'un chapitre : ses commandes, et ce que fait celle qu'on touche
   function commandes(liste) {
     const z = el('div', null, 'aide'), rang = el('div', null, 'puces'), quoi = el('p'), ex = el('code', null, 'ex');
@@ -150,7 +158,7 @@
     const m = missions[mi], z = $('mission'), a = el('div', null, 'aide'); z.replaceChildren();
     if (termine) {
       const suite = mode === 'chapitre' && CH[ch + 1];
-      if (mode === 'chapitre') { z.append(el('h2', `« ${CH[ch].nom} » : terminé`), commandes([...new Set(CH[ch].missions.flatMap(x => x.apprend))].filter(c => TQ.carnet[c]))); }
+      if (mode === 'chapitre') { z.append(el('h2', `« ${CH[ch].nom} » : terminé`), commandes([...new Set(CH[ch].missions.flatMap(x => x.apprend))].filter(c => TQ.carnet[c])), ...promesse(!!suite)); }
       else if (mode === 'defi') z.append(el('h2', 'Défi réussi'), el('p', 'Un nouveau défi t\'attend demain.'));
       else {
         const d = TQ.dossiers.find(x => x.code === monde.ouvert);
@@ -175,6 +183,7 @@
           const sens = TQ.detail[m.titre] || m.apprend.flatMap(c => TQ.detail[c] || []); if (sens.length) a.append(...morceaux('Ce que ça veut dire', sens)); z.append(a); }
       }
     }
+    z.closest('aside').classList.toggle('bilan', termine && mode === 'chapitre');
     album();
     const nb = mode === 'camille' ? 2 : missions.length;
     $('avance').replaceChildren(...Array.from({ length: nb }, (_, k) => el('i', null, termine || k < mi || (k === mi && reussi) ? 'fait' : k === mi ? 'ici' : '')), el('span', termine ? 'Terminé' : `Mission ${mi + 1} sur ${nb}`));
