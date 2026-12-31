@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>3615 OCTET</title>
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/menu.css" />
     <link rel="stylesheet" href="css/aventure-minitel.css" />
   </head>
   <body>
@@ -31,73 +32,53 @@
       <p id="message" hidden></p>
 
       <section id="accueil" class="ecran">
-        <header class="titre">
-          <p class="date">14 NOV 1984 · 23:47</p>
-          <h1>3615 OCTET</h1>
+        <header class="enseigne">
+          <p class="date">14 novembre 1984, 23 h 47</p>
+          <h1><img src="img/menu/titre.webp" width="1300" height="300" alt="3615 OCTET" /></h1>
           <p class="phrase">« Ne l'éteins pas. Il est encore vivant. »</p>
         </header>
 
-        <a class="atelier" href="jeux/atelier.html">
-          <canvas id="octet-menu" width="64" height="64" aria-hidden="true"></canvas>
-          <span class="texte"
-            ><b>Entrer dans l'Atelier</b><small>Assemble ton jeu : décor, style, ennemis, but</small></span
-          >
-          <span class="compte" id="jeux-prets"></span>
-        </a>
-
-        <a class="aventure-carte" href="jeux/aventure.html">
-          <span class="minitel-mini">3615</span>
-          <span class="texte"
-            ><b>Mode Aventure</b><small>L'histoire de Camille : 8 chapitres pour réparer Octet</small></span
-          >
-          <span class="compte" id="fragments-menu"></span>
-        </a>
-
-        <h2 class="rubrique">Les mondes</h2>
-        <div class="mondes">
-          <button class="monde" id="jouer" data-decor="circuits" data-progres="chapitre1">
-            <span class="num">1</span><b>Circuits</b><small>La Prise</small><i class="objet bit"></i
-            ><span class="etoiles"></span>
-          </button>
-          <a
-            class="monde"
-            id="jouer-immeuble"
-            href="jeux/disjoncteurs.html"
-            data-decor="immeuble"
-            data-progres="disjoncteurs"
-            ><span class="num">2</span><b>Immeuble 1984</b><small>les disjoncteurs</small
-            ><i class="objet fusible"></i><span class="etoiles"></span
-          ></a>
-          <button class="monde" id="jouer-rue" data-decor="rue" data-progres="rue">
-            <span class="num">3</span><b>Rue de Paris</b><small>les taureaux</small
-            ><i class="objet telecarte"></i><span class="etoiles"></span>
-          </button>
-          <a class="monde" id="jouer-metro" href="jeux/metro.html" data-decor="metro" data-progres="metro"
-            ><span class="num">4</span><b>Métro</b><small>le plan</small><i class="objet ticket"></i
-            ><span class="etoiles"></span
-          ></a>
-          <a
-            class="monde"
-            id="jouer-seine"
-            href="jeux/traversee.html"
-            data-decor="seine"
-            data-progres="traversee"
-            ><span class="num">5</span><b>La Seine</b><small>la traversée</small
-            ><i class="objet bouteille"></i><span class="etoiles"></span
-          ></a>
+        <div class="histoire">
+          <h2>Mode Aventure</h2>
+          <p>
+            Une nuit, Octet a éteint tout le quartier. Camille a bloqué sa mémoire pour le sauver. Retrouve ses
+            8 morceaux et découvre pourquoi il a fait ça.
+          </p>
+          <a class="bouton aventure-carte" id="vers-aventure" href="jeux/aventure.html">Commencer l'aventure</a>
+          <div class="lampes" id="lampes"></div>
         </div>
 
-        <div class="bas">
-          <div class="pouvoirs">
-            <h2 class="rubrique">Pouvoirs</h2>
-            <a class="pouvoir" href="jeux/grappin.html" data-progres="grappin"
-              >Prise-grappin <span class="etoiles"></span
-            ></a>
-            <a class="pouvoir" href="jeux/traversee.html" data-progres="traversee"
-              >Aimant <span class="etoiles"></span
-            ></a>
+        <div class="rouleau">
+          <div class="quartier">
+            <button class="lieu circuits" id="jouer" data-progres="chapitre1" data-chapitre="1">
+              <i></i><span><b>Circuits</b><small>La Prise</small></span>
+            </button>
+            <a class="lieu immeuble" id="jouer-immeuble" href="jeux/disjoncteurs.html" data-progres="disjoncteurs" data-chapitre="2">
+              <i></i><span><b>Immeuble 1984</b><small>Les disjoncteurs</small></span>
+            </a>
+            <a class="lieu toits" id="jouer-toits" href="jeux/grappin.html" data-progres="grappin" data-chapitre="3">
+              <i></i><span><b>Les toits</b><small>La prise-grappin</small></span>
+            </a>
+            <button class="lieu rue" id="jouer-rue" data-progres="rue" data-chapitre="4">
+              <i></i><span><b>Rue de Paris</b><small>Les taureaux</small></span>
+            </button>
+            <a class="lieu metro" id="jouer-metro" href="jeux/metro.html" data-progres="metro" data-chapitre="5">
+              <i></i><span><b>Métro</b><small>Le plan</small></span>
+            </a>
+            <a class="lieu seine" id="jouer-seine" href="jeux/traversee.html" data-progres="traversee" data-chapitre="6">
+              <i></i><span><b>La Seine</b><small>La traversée, avec l'aimant</small></span>
+            </a>
+            <img class="octet-toit" src="img/menu/octet.webp" alt="" />
           </div>
-          <details class="touches">
+        </div>
+
+        <a class="atelier" href="jeux/atelier.html">
+          <span><b>L'Atelier</b><small>Assemble ton propre jeu, pièce par pièce</small></span>
+          <span class="pieces" aria-hidden="true"><i>décor</i><i>style</i><i>ennemis</i><i>but</i></span>
+        </a>
+
+        <div class="outils">
+          <details name="outils">
             <summary>Touches</summary>
             <p>
               <kbd>←</kbd> <kbd>→</kbd> marcher · <kbd>Espace</kbd> sauter ×2 · <kbd>X</kbd> foncer ·
@@ -105,8 +86,9 @@
               <kbd>M</kbd> son
             </p>
           </details>
-          <details>
+          <details name="outils">
             <summary>Crédits</summary>
+            <div>
             <p>
               Effets animés : pixelfx.io (https://pixelfx.io/), licence MIT, © 2026 Patch, © 2026 Hugo Duprez.
             </p>
@@ -120,6 +102,8 @@
               3D : three.js (https://threejs.org/), licence MIT. Intros inspirées de Remotion Scenes
               (https://github.com/lifeprompt-team/remotion-scenes), licence MIT.
             </p>
+            <p>Police du menu : Press Start 2P (https://fonts.google.com/specimen/Press+Start+2P), licence OFL.</p>
+            </div>
           </details>
         </div>
       </section>
@@ -165,7 +149,6 @@
     <script src="js/effets.js"></script>
     <script src="js/progres.js"></script>
     <script src="js/aventure-commun.js"></script>
-    <script src="jeux/js/atelier-regles.js"></script>
     <script src="js/jeu.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/intros.js"></script>

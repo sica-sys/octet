@@ -441,7 +441,7 @@
       $('suivant').hidden = !i.suivant || !!Aventure.actif();
       Aventure.terminer(document.querySelector('#fin .carte-fin'), 'jeux/aventure.html');
     }
-    document.querySelector(`#${nom} button`)?.focus();
+    document.querySelector(nom === 'accueil' ? '#vers-aventure' : `#${nom} button`)?.focus();
   }
   const jouer = () => {
     Sons.demarrer();
@@ -474,7 +474,7 @@
   neuf();
   taille();
   v.camY = Math.max(0, s.p.y - VH * 0.56);
-  $(NIVEAUX[mode].bouton).focus();
+  $('vers-aventure').focus();
   if (Aventure.actif()) {
     Aventure.habiller();
     lancer(mode);
@@ -490,8 +490,8 @@
         avancer(commandes());
         reste -= PAS;
       }
-    } else if (etat === 'accueil') s.t += dt;
-    rendu();
+    }
+    if (etat !== 'accueil') rendu(); // le menu cache tout le décor : rien à dessiner derrière
     requestAnimationFrame(boucle);
   }
   requestAnimationFrame(boucle);

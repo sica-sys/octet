@@ -221,22 +221,48 @@ const Aventure = (() => {
     const boutons = carte.querySelector('.choix');
     if (boutons) carte.insertBefore(p, boutons);
     else carte.append(p); // le panneau avant les autres boutons
+    relier(); // les boutons « Menu » emportent aussi le chapitre qu'on vient de finir
     lien.focus();
   }
 
-  const effacer = () => ecrire({});
+  // ANNULATION : l'Aventure repart de zéro et le quartier du menu se rééteint (les étoiles gagnées restent)
+  // L'heure de la remise à zéro voyage avec les liens : le menu s'éteint une seule fois pour chaque ANNULATION.
+  const memoire = (cle) => {
+    try {
+      return +localStorage.getItem(cle) || 0;
+    } catch (_) {
+      return 0;
+    }
+  };
+  const eteindre = (heure) => {
+    try {
+      localStorage.removeItem('octet-lumieres');
+      localStorage.setItem('octet-remise-vue', heure);
+    } catch (_) {}
+  };
+  const effacer = () => {
+    const heure = Date.now();
+    ecrire({});
+    eteindre(heure);
+    try {
+      localStorage.setItem('octet-remise', heure);
+      sessionStorage.setItem('octet-recu', '1');
+    } catch (_) {}
+    relier();
+  };
 
   // ── La progression voyage dans l'adresse ──
   // Ouvertes depuis le disque (file://), chaque page du jeu a sa propre mémoire : la page du métro ne voyait pas
   // les chapitres finis ailleurs (« 1 / 8 » au lieu de « 5 / 8 »). On ajoute donc la liste des chapitres finis aux liens :
-  // « fini=125 » remplace la mémoire de la page, « plus=125 » s'y ajoute (lien du menu), « diff=facile » garde la difficulté.
+  // « fini=125 » remplace la mémoire de la page, « plus=125 » s'y ajoute (lien du menu), « diff=facile » garde la difficulté,
+  // « neuf=heure » dit au menu quand l'Aventure a été effacée.
   const finis = () =>
     CHAPITRES.filter((c) => fini(c.n))
       .map((c) => c.n)
       .join('');
   function avecProgres(url, cle = 'fini') {
     const [debut, diese] = url.split('#'),
-      propre = debut.replace(/([?&])(fini|plus|diff)=[^&]*&?/g, '$1').replace(/[?&]$/, '');
+      propre = debut.replace(/([?&])(fini|plus|diff|neuf)=[^&]*&?/g, '$1').replace(/[?&]$/, '');
     return `${propre}${propre.includes('?') ? '&' : '?'}${cle}=${finis()}&diff=${difficulte()}${diese !== undefined ? '#' + diese : ''}`;
   }
   function relier(racine = document) {
@@ -245,8 +271,19 @@ const Aventure = (() => {
       const h = a.getAttribute('href');
       if (/aventure(\.html|=)/.test(h))
         a.setAttribute('href', avecProgres(h, a.classList.contains('aventure-carte') ? 'plus' : 'fini'));
+      // le retour au menu aussi, depuis l'Aventure : sinon le menu garde ses anciens morceaux
+      else if (/(^|\/)index\.html($|\?)/.test(h) && (actif() || /\/aventure\.html$/.test(location.pathname)))
+        a.setAttribute('href', avecProgres(h, recu() ? 'fini' : 'plus') + `&neuf=${memoire('octet-remise')}`);
     });
   }
+  // cette page connaît-elle la vraie progression (reçue par l'adresse, ou effacée ici) ? Sinon elle ne remplace rien.
+  const recu = () => {
+    try {
+      return !!sessionStorage.getItem('octet-recu');
+    } catch (_) {
+      return false;
+    }
+  };
   (function recevoir() {
     const q = new URLSearchParams(location.search),
       f = q.get('fini'),
@@ -256,6 +293,13 @@ const Aventure = (() => {
       const m = f !== null ? {} : lire();
       for (const n of f ?? p) if (n >= '1' && n <= '8') m[n] = true;
       ecrire(m);
+      if (+q.get('neuf') > memoire('octet-remise-vue')) eteindre(+q.get('neuf'));
+      try {
+        sessionStorage.setItem('octet-recu', '1');
+        // on retire la liste de l'adresse : recharger la page ne doit pas ramener d'anciens chapitres
+        for (const cle of ['fini', 'plus', 'diff', 'neuf']) q.delete(cle);
+        history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash);
+      } catch (_) {}
     }
     if (d === 'facile' || d === 'normal')
       try {

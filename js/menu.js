@@ -1,69 +1,42 @@
-// 🏠 Le menu d'Octet : Octet animé dans la carte de l'Atelier, et les étoiles de chaque monde.
+// 🌃 Le menu d'Octet : le quartier éteint. Un lieu fini reste allumé (jusqu'à ANNULATION dans l'Aventure), et 8 petites lampes comptent les morceaux d'Octet.
 {
-  const $ = (id) => document.getElementById(id);
+  const $ = (id) => document.getElementById(id),
+    accueil = $('accueil'),
+    lieux = [...document.querySelectorAll('.lieu')];
 
-  // les étoiles gagnées (progres.js)
-  document.querySelectorAll('[data-progres]').forEach((carte) => {
-    const n = Progres.etoiles(carte.dataset.progres),
-      e = carte.querySelector('.etoiles');
-    if (e) {
-      e.textContent = Progres.texte(n);
-      e.title = `${n} étoile${n > 1 ? 's' : ''} sur 3`;
+  function maj() {
+    for (const l of lieux) {
+      const n = Progres.etoiles(l.dataset.progres),
+        fini = Progres.allume(l.dataset.progres) || Aventure.fini(+l.dataset.chapitre);
+      l.classList.toggle('fini', fini);
+      l.title = n ? `Meilleur score : ${n} étoile${n > 1 ? 's' : ''} sur 3` : '';
     }
-  });
-
-  // les fragments de l'Aventure
-  $('fragments-menu').textContent = `${Aventure.fragments()} / 8 fragments`;
-
-  // combien de jeux de l'Atelier sont déjà jouables
-  const prets = Atelier.JEUX.filter((j) => j.lien).length;
-  $('jeux-prets').textContent = `${prets} / ${Atelier.JEUX.length} jeux prêts`;
-
-  // Octet content, animé, avec les couleurs du Minitel
-  const cv = $('octet-menu'),
-    c = cv.getContext('2d');
-  const teinte = (h, f) =>
-    [1, 3, 5]
-      .map((i) => parseInt(h.slice(i, i + 2), 16))
-      .map((x) => Math.round(x + ((f > 0 ? 255 : 0) - x) * Math.abs(f)));
-  const [co, ec, ye, an] = OCTET.palettes.Minitel,
-    t = teinte;
-  const pal = [
-    null,
-    t(co, -0.8),
-    t(co, 0.38),
-    t(co, 0),
-    t(co, -0.22),
-    [255, 255, 255],
-    t(ec, 0),
-    t(ec, 0.14),
-    t(ye, 0),
-    [255, 255, 255],
-    [255, 127, 159],
-    t(an, 0),
-    t(an, -0.28),
-    [223, 230, 234],
-    [139, 152, 165],
-  ];
-  const anim = OCTET.anims.content.images,
-    total = anim.reduce((z, m) => z + m.ms, 0);
-  let vue = -1;
-  function tour(ms) {
-    let q = ms % total,
-      i = 0;
-    while (q >= anim[i].ms) q -= anim[i++].ms;
-    if (i !== vue && !$('accueil').hidden) {
-      vue = i;
-      c.clearRect(0, 0, 64, 64);
-      [...anim[i].g].forEach((v, k) => {
-        const r = pal[parseInt(v, 16)];
-        if (r) {
-          c.fillStyle = `rgb(${r})`;
-          c.fillRect(63 - (k % 64), k >> 6, 1, 1);
-        }
-      });
-    }
-    requestAnimationFrame(tour);
+    const f = Aventure.fragments();
+    $('vers-aventure').textContent =
+      f === 0 ? "Commencer l'aventure" : f === 8 ? "Revivre l'aventure" : "Continuer l'aventure";
+    $('lampes').replaceChildren(
+      ...Array.from({ length: 8 }, (_, i) => {
+        const lampe = document.createElement('i');
+        lampe.classList.toggle('allumee', i < f);
+        return lampe;
+      }),
+      Object.assign(document.createElement('span'), { textContent: `${f} / 8 morceaux` }),
+    );
   }
-  requestAnimationFrame(tour);
+  maj();
+  // on revient au menu : après un niveau de cette page, ou avec le bouton Précédent du navigateur
+  new MutationObserver(() => accueil.hidden || maj()).observe(accueil, { attributeFilter: ['hidden'] });
+  addEventListener('pageshow', maj);
+
+  // les flèches : ← → de lieu en lieu, ↑ l'aventure, ↓ l'atelier
+  addEventListener('keydown', (e) => {
+    if (accueil.hidden) return;
+    const pas = { ArrowLeft: -1, ArrowRight: 1 }[e.key],
+      i = lieux.indexOf(document.activeElement);
+    if (pas) lieux[i < 0 ? (pas > 0 ? 0 : lieux.length - 1) : (i + pas + lieux.length) % lieux.length].focus();
+    else if (e.key === 'ArrowUp') $('vers-aventure').focus();
+    else if (e.key === 'ArrowDown') accueil.querySelector('.atelier').focus();
+    else return;
+    e.preventDefault();
+  });
 }
