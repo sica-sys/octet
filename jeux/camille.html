@@ -1,44 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr" data-tactile>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Octet · Les dossiers de Camille</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Special+Elite&family=Caveat:wght@600&family=JetBrains+Mono:wght@500;700&display=swap">
-  <link rel="stylesheet" href="camille.css">
-</head>
-<body>
-  <main class="dossiers">
-    <header class="tete">
-      <div><p class="tampon">CONFIDENTIEL · /home/camille</p><h1>Les dossiers de Camille</h1></div>
-      <span class="vide"></span>
-      <p class="compte"><b id="nb">0</b> / 8 codes trouvés</p>
-    </header>
-    <div class="bas">
-      <section class="planche" id="planche" aria-label="Les photos de Camille"></section>
-      <aside class="lancer">
-        <div class="boite"><h2>Les codes</h2><p>Chaque chapitre de l'Aventure t'a donné un code. Chacun ouvre une photo. Clique une photo ouverte pour la retourner : Camille te raconte.</p></div>
-        <div class="boite"><h2>Sur Linux</h2><p>Ouvre ton terminal et tape :</p><code>tquest</code><p>Choisis <b>Les dossiers de Camille</b>, puis tape <b>deverrouille</b> suivi d'un code : chaque dossier t'apprend une commande.</p></div>
-        <div class="boite"><h2>Sur Windows, Mac ou tablette</h2><p>La même aventure, dans le navigateur.</p><a class="btn vers-terminal" href="tquest.html#camille">Terminal Quest ▶</a></div>
-        <div class="boite"><h2>Il te manque des photos ?</h2><p>Finis les chapitres de l'Aventure : chacun donne son code.</p><a class="btn" id="vers-aventure" href="aventure.html">◀ Page 3615</a></div>
-      </aside>
-    </div>
-  </main>
-  <dialog class="note" id="note" aria-labelledby="note-titre">
-    <div class="carte" id="carte">
-      <figure class="face devant" id="carte-devant"><canvas id="note-photo"></canvas><figcaption id="note-titre"></figcaption></figure>
-      <div class="face dos" id="carte-dos"><p id="note-texte"></p></div>
-    </div>
-    <div class="note-boutons">
-      <button id="note-ecouter" type="button">▶ Écouter Camille</button>
-      <button id="note-retourner" type="button">Retourner</button>
-      <button id="note-fermer" type="button">Fermer ✕</button>
-      <a class="vers-terminal" id="note-terminal" href="tquest.html#camille" hidden>◀ Retour au terminal</a>
-    </div>
-  </dialog>
-  <script src="../aventure-commun.js"></script>
-  <script src="../intros.js"></script>
-  <script src="camille-photos.js"></script>
-  <script src="camille.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Octet · Les dossiers de Camille</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Special+Elite&family=Caveat:wght@600&family=JetBrains+Mono:wght@500;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/camille.css" />
+  </head>
+  <body>
+    <main class="dossiers">
+      <header class="tete">
+        <div>
+          <p class="tampon">CONFIDENTIEL · /home/camille</p>
+          <h1>Les dossiers de Camille</h1>
+        </div>
+        <span class="vide"></span>
+        <p class="compte"><b id="nb">0</b> / 8 codes trouvés</p>
+      </header>
+      <div class="bas">
+        <section class="planche" id="planche" aria-label="Les photos de Camille"></section>
+        <aside class="lancer">
+          <div class="boite">
+            <h2>Les codes</h2>
+            <p>
+              Chaque chapitre de l'Aventure t'a donné un code. Chacun ouvre une photo. Clique une photo
+              ouverte pour la retourner : Camille te raconte.
+            </p>
+          </div>
+          <div class="boite">
+            <h2>Sur Linux</h2>
+            <p>Ouvre ton terminal et tape :</p>
+            <code>tquest</code>
+            <p>
+              Choisis <b>Les dossiers de Camille</b>, puis tape <b>deverrouille</b> suivi d'un code : chaque
+              dossier t'apprend une commande.
+            </p>
+          </div>
+          <div class="boite">
+            <h2>Sur Windows, Mac ou tablette</h2>
+            <p>La même aventure, dans le navigateur.</p>
+            <a class="btn vers-terminal" href="tquest.html#camille">Terminal Quest ▶</a>
+          </div>
+          <div class="boite">
+            <h2>Il te manque des photos ?</h2>
+            <p>Finis les chapitres de l'Aventure : chacun donne son code.</p>
+            <a class="btn" id="vers-aventure" href="aventure.html">◀ Page 3615</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <dialog class="note" id="note" aria-labelledby="note-titre">
+      <div class="carte" id="carte">
+        <figure class="face devant" id="carte-devant">
+          <canvas id="note-photo"></canvas>
+          <figcaption id="note-titre"></figcaption>
+        </figure>
+        <div class="face dos" id="carte-dos"><p id="note-texte"></p></div>
+      </div>
+      <div class="note-boutons">
+        <button id="note-ecouter" type="button">▶ Écouter Camille</button>
+        <button id="note-retourner" type="button">Retourner</button>
+        <button id="note-fermer" type="button">Fermer ✕</button>
+        <a class="vers-terminal" id="note-terminal" href="tquest.html#camille" hidden>◀ Retour au terminal</a>
+      </div>
+    </dialog>
+    <script src="../js/aventure-commun.js"></script>
+    <script src="../js/intros.js"></script>
+    <script src="js/camille-photos.js"></script>
+    <script src="js/camille.js"></script>
+  </body>
 </html>

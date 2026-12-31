@@ -1,72 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Octet · Le grand tableau</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-  <link rel="stylesheet" href="tableau.css">
-  <link rel="stylesheet" href="../aventure-minitel.css">
-</head>
-<body>
-  <main id="scene">
-    <canvas id="jeu" width="1280" height="720" aria-label="Un immense standard téléphonique en bois avec des rangées de prises et de lampes, et Octet tout petit devant"></canvas>
-    <header id="barre" hidden>
-      <span class="pastille nom" id="nom-pastille" title="Niveau">7 · Central</span>
-      <span class="pastille" title="Appels branchés"><i class="combine"></i><b id="nb-faits">0/5</b></span>
-      <span class="pastille" title="Appels perdus">Perdus <span id="perdus"></span></span>
-      <span class="pastille" id="chrono" title="Temps">0:00</span>
-      <span class="pastille" id="progression" title="Appels passés" hidden><span class="jauge"><span id="progression-barre"></span></span></span>
-    </header>
-    <button class="pastille" id="bouton-pause" aria-label="Pause" hidden>❚❚</button>
-    <ol id="tickets" aria-live="polite" hidden></ol>
-    <p id="boost" hidden></p>
-    <p id="bulle" hidden></p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Octet · Le grand tableau</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=VT323&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/tableau.css" />
+    <link rel="stylesheet" href="../css/aventure-minitel.css" />
+  </head>
+  <body>
+    <main id="scene">
+      <canvas
+        id="jeu"
+        width="1280"
+        height="720"
+        aria-label="Un immense standard téléphonique en bois avec des rangées de prises et de lampes, et Octet tout petit devant"
+      ></canvas>
+      <header id="barre" hidden>
+        <span class="pastille nom" id="nom-pastille" title="Niveau">7 · Central</span>
+        <span class="pastille" title="Appels branchés"><i class="combine"></i><b id="nb-faits">0/5</b></span>
+        <span class="pastille" title="Appels perdus">Perdus <span id="perdus"></span></span>
+        <span class="pastille" id="chrono" title="Temps">0:00</span>
+        <span class="pastille" id="progression" title="Appels passés" hidden
+          ><span class="jauge"><span id="progression-barre"></span></span
+        ></span>
+      </header>
+      <button class="pastille" id="bouton-pause" aria-label="Pause" hidden>❚❚</button>
+      <ol id="tickets" aria-live="polite" hidden></ol>
+      <p id="boost" hidden></p>
+      <p id="bulle" hidden></p>
 
-    <section id="debut" class="ecran">
-      <p class="date">Chapitre 7 · 15 novembre 1984, 0 h 20</p>
-      <h1>Le grand tableau</h1>
-      <p>Le central téléphonique de Paris. Les opératrices sont parties. Une lampe clignote : quelqu'un appelle. Va à sa prise, <b>prends la fiche</b>, cherche le numéro demandé dans l'<b>annuaire</b>, et branche-la au bon endroit avant qu'il raccroche.</p>
-      <ul class="regles">
-        <li><kbd>←</kbd><kbd>→</kbd><span>marcher</span></li>
-        <li><kbd>↑</kbd><kbd>Espace</kbd><span>sauter (on passe à travers les étagères) · <kbd>↓</kbd> descendre</span></li>
-        <li><kbd>E</kbd><kbd>Entrée</kbd><span>prendre ou brancher une fiche</span></li>
-      </ul>
-      <p class="petit">Saute sur les <b>parasites</b> avant qu'ils rongent un fil. 3 appels perdus et le central sature.</p>
-      <div class="choix"><button id="jouer">Jouer le chapitre</button></div>
-      <div class="choix niveaux" id="niveaux"></div>
-      <p class="petit">⚡ Un <b>boost</b> apparaît de temps en temps devant une prise : passe dessus pour courir vite pendant 7 s.</p>
-      <p class="petit"><kbd>Échap</kbd> pause &nbsp; <kbd>M</kbd> son &nbsp; · &nbsp; <a href="../index.html">Menu d'Octet</a></p>
-    </section>
-    <section id="pause" class="ecran" hidden>
-      <h2>Pause</h2>
-      <div class="choix"><button id="reprendre">Reprendre</button><button id="recommencer" class="discret">Recommencer</button><a class="bouton discret" href="../index.html">Menu</a></div>
-      <p class="petit"><kbd>Échap</kbd> reprendre &nbsp; <kbd>M</kbd> son</p>
-    </section>
-    <section id="fin" class="ecran" hidden>
-      <div class="carte-fin">
-        <p class="date" id="nom-niveau">Chapitre 7 · Le grand tableau</p>
-        <h2 id="titre-fin"></h2>
-        <p class="grosses-etoiles" id="etoiles-fin" aria-label="Étoiles"></p>
-        <div class="bilan">
-          <span><b id="f-faits"></b><small>appels branchés</small></span>
-          <span><b id="f-perdus"></b><small>appels perdus</small></span>
-          <span><b id="f-coupes"></b><small>fils rongés</small></span>
-          <span><b id="f-temps"></b><small>temps</small></span>
+      <section id="debut" class="ecran">
+        <p class="date">Chapitre 7 · 15 novembre 1984, 0 h 20</p>
+        <h1>Le grand tableau</h1>
+        <p>
+          Le central téléphonique de Paris. Les opératrices sont parties. Une lampe clignote : quelqu'un
+          appelle. Va à sa prise, <b>prends la fiche</b>, cherche le numéro demandé dans l'<b>annuaire</b>, et
+          branche-la au bon endroit avant qu'il raccroche.
+        </p>
+        <ul class="regles">
+          <li><kbd>←</kbd><kbd>→</kbd><span>marcher</span></li>
+          <li>
+            <kbd>↑</kbd><kbd>Espace</kbd
+            ><span>sauter (on passe à travers les étagères) · <kbd>↓</kbd> descendre</span>
+          </li>
+          <li><kbd>E</kbd><kbd>Entrée</kbd><span>prendre ou brancher une fiche</span></li>
+        </ul>
+        <p class="petit">
+          Saute sur les <b>parasites</b> avant qu'ils rongent un fil. 3 appels perdus et le central sature.
+        </p>
+        <div class="choix"><button id="jouer">Jouer le chapitre</button></div>
+        <div class="choix niveaux" id="niveaux"></div>
+        <p class="petit">
+          ⚡ Un <b>boost</b> apparaît de temps en temps devant une prise : passe dessus pour courir vite
+          pendant 7 s.
+        </p>
+        <p class="petit">
+          <kbd>Échap</kbd> pause &nbsp; <kbd>M</kbd> son &nbsp; · &nbsp;
+          <a href="../index.html">Menu d'Octet</a>
+        </p>
+      </section>
+      <section id="pause" class="ecran" hidden>
+        <h2>Pause</h2>
+        <div class="choix">
+          <button id="reprendre">Reprendre</button
+          ><button id="recommencer" class="discret">Recommencer</button
+          ><a class="bouton discret" href="../index.html">Menu</a>
         </div>
-        <p class="conseil" id="conseil"></p>
-        <p class="souvenir" id="souvenir"></p>
-        <div class="choix"><button id="suivant" hidden>Niveau suivant →</button><button id="rejouer">Rejouer</button><a class="bouton discret" href="atelier.html">Atelier</a><a class="bouton discret" href="../index.html">Menu</a></div>
-      </div>
-    </section>
-  </main>
-  <script src="../compagnon/octet-donnees.js"></script>
-  <script src="../effets/effets-donnees.js"></script>
-  <script src="../effets.js"></script>
-  <script src="../sons.js"></script>
-  <script src="../progres.js"></script>
-  <script src="../aventure-commun.js"></script>
-  <script src="tableau-regles.js"></script>
-  <script src="tableau.js"></script>
-</body>
+        <p class="petit"><kbd>Échap</kbd> reprendre &nbsp; <kbd>M</kbd> son</p>
+      </section>
+      <section id="fin" class="ecran" hidden>
+        <div class="carte-fin">
+          <p class="date" id="nom-niveau">Chapitre 7 · Le grand tableau</p>
+          <h2 id="titre-fin"></h2>
+          <p class="grosses-etoiles" id="etoiles-fin" aria-label="Étoiles"></p>
+          <div class="bilan">
+            <span><b id="f-faits"></b><small>appels branchés</small></span>
+            <span><b id="f-perdus"></b><small>appels perdus</small></span>
+            <span><b id="f-coupes"></b><small>fils rongés</small></span>
+            <span><b id="f-temps"></b><small>temps</small></span>
+          </div>
+          <p class="conseil" id="conseil"></p>
+          <p class="souvenir" id="souvenir"></p>
+          <div class="choix">
+            <button id="suivant" hidden>Niveau suivant →</button><button id="rejouer">Rejouer</button
+            ><a class="bouton discret" href="atelier.html">Atelier</a
+            ><a class="bouton discret" href="../index.html">Menu</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="../compagnon/octet-donnees.js"></script>
+    <script src="../effets/effets-donnees.js"></script>
+    <script src="../js/effets.js"></script>
+    <script src="../js/sons.js"></script>
+    <script src="../js/progres.js"></script>
+    <script src="../js/aventure-commun.js"></script>
+    <script src="js/tableau-regles.js"></script>
+    <script src="js/tableau.js"></script>
+  </body>
 </html>

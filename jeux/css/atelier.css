@@ -1,0 +1,367 @@
+/* 🧩 L'Atelier d'Octet : un atelier de réparation de Minitel, la nuit */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  overflow: hidden;
+  background: #07141a;
+  color: #e8f6f3;
+  font-family: 'Atkinson Hyperlegible', 'Noto Sans', system-ui, sans-serif;
+}
+p,
+h1,
+h2 {
+  margin: 0;
+}
+#toile {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* l'écran de choix, qui sort de l'écran d'Octet */
+#atelier {
+  position: fixed;
+  left: 50%;
+  top: 1.5vh;
+  width: min(94vw, 1000px);
+  max-height: 72vh;
+  overflow-y: auto;
+  translate: -50% 0;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(9, 38, 44, 0.94);
+  border: 2px solid #5ffbee;
+  box-shadow: 0 0 40px rgba(95, 251, 238, 0.25);
+  text-align: center;
+  transform-origin: 50% 130%;
+}
+#atelier.sort {
+  animation: sortir 0.9s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+@keyframes sortir {
+  from {
+    transform: scale(0.05);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.etiquette {
+  color: #5ffbee;
+  font-size: 14px;
+  font-weight: 700;
+}
+h1 {
+  color: #f2b632;
+  font-size: clamp(24px, 3.4vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+#colonnes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  text-align: left;
+}
+.colonne {
+  padding: 10px;
+  border-radius: 12px;
+  background: #0f3138;
+  border: 1px solid #23565e;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+.colonne.la {
+  opacity: 1;
+  transform: none;
+}
+.colonne h2 {
+  font-size: 15px;
+  color: #f2b632;
+}
+.colonne .q {
+  font-size: 13px;
+  color: #9fcfc8;
+  margin-bottom: 4px;
+}
+.colonne.ennemis .cartes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 6px;
+}
+.carte {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 3px 9px;
+  border-radius: 10px;
+  border: 1px solid #2c6b67;
+  background: #0b262c;
+  color: #e8f6f3;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+.carte small {
+  display: block;
+  font-size: 12px;
+  color: #8fbdb6;
+}
+.carte:hover {
+  border-color: #5ffbee;
+}
+.carte.choisie {
+  background: #5ffbee;
+  color: #062420;
+  border-color: #5ffbee;
+  font-weight: 700;
+}
+.carte.choisie small {
+  color: #0d4a46;
+}
+.carte.suggere {
+  border-color: #f2b632;
+  animation: clignote 0.8s ease-in-out infinite alternate;
+}
+@keyframes clignote {
+  to {
+    box-shadow:
+      0 0 0 2px #f2b632,
+      0 0 14px rgba(242, 182, 50, 0.55);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carte.suggere {
+    animation: none;
+    box-shadow: 0 0 0 2px #f2b632;
+  }
+}
+.carte:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+.carte:focus-visible,
+button:focus-visible,
+.bouton:focus-visible {
+  outline: 3px solid #f2b632;
+  outline-offset: 2px;
+}
+
+#resultat {
+  margin-top: 12px;
+}
+#compteur {
+  font-size: 15px;
+  color: #cfe8e4;
+}
+#jeu-trouve {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+  margin-top: 8px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #123f45;
+  border: 1px solid #5ffbee;
+}
+#jeu-nom {
+  font-size: 20px;
+  color: #f2b632;
+}
+#jeu-phrase {
+  flex-basis: 100%;
+  font-size: 15px;
+  color: #d4ece8;
+}
+.bientot {
+  color: #9fcfc8;
+  font-style: italic;
+}
+
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+button,
+.bouton {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 9px 20px;
+  border-radius: 99px;
+  border: none;
+  background: #f2b632;
+  color: #1d1405;
+  cursor: pointer;
+  text-decoration: none;
+}
+.discret {
+  background: transparent;
+  color: #cfe8e4;
+  border: 1px solid #2c6b67;
+}
+.discret:hover {
+  background: #12393b;
+}
+.pouvoirs {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #9fcfc8;
+}
+.pouvoirs a {
+  color: #5ffbee;
+  font-weight: 700;
+}
+
+#legende {
+  position: fixed;
+  left: 16px;
+  bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: rgba(7, 20, 26, 0.8);
+  border: 1px solid #1f4a52;
+  font-size: 14px;
+  color: #9fcfc8;
+}
+#passer {
+  position: fixed;
+  right: 16px;
+  bottom: 12px;
+}
+
+@media (max-width: 760px) {
+  #colonnes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #atelier {
+    max-height: 70vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #atelier.sort {
+    animation: none;
+  }
+  .colonne {
+    transition: none;
+  }
+}
+
+/* (24/12, Sica) la bulle d'Octet « Comment assembler ? » : elle sort de sa tête en rebondissant, puis se replie en petite pilule */
+#bulle-octet {
+  position: fixed;
+  right: calc(50% + 9vmin);
+  bottom: calc(14% + 6vmin);
+  width: min(330px, 38vw);
+  padding: 12px 16px;
+  border: 2px solid #5ffbee;
+  border-radius: 16px;
+  background: #071a24f2;
+  color: #d8f6f2;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(95, 251, 238, 0.25);
+  transform-origin: 100% 100%;
+  animation: bulle-sort 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+#bulle-octet::after {
+  content: '';
+  position: absolute;
+  right: -14px;
+  bottom: 18px;
+  border: 8px solid transparent;
+  border-left: 12px solid #5ffbee;
+}
+#bulle-octet > b {
+  display: block;
+  margin-bottom: 4px;
+  color: #f2b632;
+  font-size: 15px;
+}
+#bulle-octet ol {
+  margin: 0;
+  padding-left: 20px;
+}
+#bulle-octet li {
+  margin: 3px 0;
+}
+#bulle-octet .jaune {
+  color: #f2b632;
+}
+#bulle-octet .titre-petit {
+  display: none;
+}
+#bulle-octet.petite {
+  width: auto;
+  padding: 6px 14px;
+  border-radius: 99px;
+  animation: bulle-pouls 2.4s ease-in-out infinite;
+}
+#bulle-octet.petite > b,
+#bulle-octet.petite ol {
+  display: none;
+}
+#bulle-octet.petite .titre-petit {
+  display: inline;
+  color: #5ffbee;
+  font-weight: 700;
+}
+#bulle-octet.petite .titre-petit::before {
+  content: '? ';
+  color: #f2b632;
+}
+@keyframes bulle-sort {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(6deg);
+  }
+  70% {
+    transform: scale(1.04) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bulle-pouls {
+  50% {
+    box-shadow: 0 0 0 4px rgba(95, 251, 238, 0.18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bulle-octet,
+  #bulle-octet.petite {
+    animation: none;
+  }
+}

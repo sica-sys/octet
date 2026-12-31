@@ -1,33 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Octet, aperçu</title>
-<link rel="stylesheet" href="apercu.css">
-</head>
-<body>
-<main>
-  <section class="scene">
-    <canvas id="grand" width="64" height="64" aria-label="Octet animé"></canvas>
-    <p id="bulle">Clique sur moi !</p>
-  </section>
-  <section class="reglages">
-    <h1>Octet</h1>
-    <h2>Actions</h2>
-    <div id="actions" class="groupe"></div>
-    <h2>Couleurs</h2>
-    <div id="palettes" class="groupe"></div>
-    <div class="couleurs">
-      <label><input type="color" id="c0"> Corps</label>
-      <label><input type="color" id="c1"> Écran</label>
-      <label><input type="color" id="c2"> Yeux</label>
-      <label><input type="color" id="c3"> Pieds et câble</label>
-    </div>
-  </section>
-</main>
-<footer aria-label="Octet sur le bureau"><canvas id="petit" width="64" height="64"></canvas></footer>
-<script src="octet-donnees.js"></script>
-<script src="apercu.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Octet, aperçu</title>
+    <link rel="stylesheet" href="apercu.css" />
+  </head>
+  <body>
+    <main>
+      <section class="scene">
+        <canvas id="grand" width="64" height="64" aria-label="Octet animé"></canvas>
+        <p id="bulle">Clique sur moi !</p>
+      </section>
+      <section class="reglages">
+        <h1>Octet</h1>
+        <h2>Actions</h2>
+        <div id="actions" class="groupe"></div>
+        <h2>Couleurs</h2>
+        <div id="palettes" class="groupe"></div>
+        <div class="couleurs">
+          <label><input type="color" id="c0" /> Corps</label>
+          <label><input type="color" id="c1" /> Écran</label>
+          <label><input type="color" id="c2" /> Yeux</label>
+          <label><input type="color" id="c3" /> Pieds et câble</label>
+        </div>
+      </section>
+    </main>
+    <footer aria-label="Octet sur le bureau"><canvas id="petit" width="64" height="64"></canvas></footer>
+    <script src="octet-donnees.js"></script>
+    <script src="apercu.js"></script>
+  </body>
 </html>

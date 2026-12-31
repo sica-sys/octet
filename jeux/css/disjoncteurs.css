@@ -1,0 +1,291 @@
+/* 🏢 Chapitre 2 · Les disjoncteurs : la nuit prune de l'immeuble, le néon rose et l'ampoule jaune de la maquette */
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #1d1733;
+  color: #f7eedb;
+  font-family: 'Atkinson Hyperlegible', 'Noto Sans', 'DejaVu Sans', system-ui, sans-serif;
+}
+#scene {
+  position: relative;
+  width: min(100vw, 177.78vh);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  container-type: inline-size;
+}
+#jeu {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+p,
+h1,
+h2 {
+  margin: 0;
+}
+
+/* la barre en jeu : les mêmes pastilles que les autres jeux */
+/* en colonne à gauche, dans le ciel au-dessus du tableau : l'enseigne 3615 OCTET reste visible */
+#barre {
+  position: absolute;
+  top: 1.2cqw;
+  left: 1.2cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5cqw;
+  pointer-events: none;
+}
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6cqw;
+  padding: 0.4cqw 1.1cqw;
+  border: 2px solid #5d4f86;
+  border-radius: 99px;
+  background: #32294f;
+  color: #f7eedb;
+  font-size: max(12px, 1.4cqw);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pastille.nom {
+  background: #ff5f8f;
+  border-color: #ff5f8f;
+  color: #2a0b18;
+}
+#pastille-rare {
+  opacity: 0.35;
+}
+#pastille-rare.trouvee {
+  opacity: 1;
+  border-color: #ff5f8f;
+}
+#barre .vide {
+  display: none;
+}
+#bouton-pause {
+  position: absolute;
+  top: 1.2cqw;
+  right: 1.2cqw;
+  padding: 0.4cqw 1.3cqw;
+}
+#bouton-pause:hover {
+  border-color: #ffd27a;
+}
+.disquette {
+  display: inline-block;
+  width: 1.3cqw;
+  height: 1.3cqw;
+  min-width: 10px;
+  min-height: 10px;
+  border-radius: 3px;
+  background: linear-gradient(#f7eedb 0 35%, #ff5f8f 35%);
+}
+.fusible {
+  display: inline-block;
+  width: 1.8cqw;
+  height: 1cqw;
+  min-width: 14px;
+  min-height: 8px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #c9ccd6 0 22%, #fff3c9 22% 78%, #c9ccd6 78%);
+  box-shadow: 0 0 0.6cqw #ffd27a;
+}
+
+/* les écrans : début, pause, fin */
+.ecran {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 1.4cqw;
+  padding: 3cqw 12cqw;
+  overflow-y: auto;
+  background: rgba(29, 23, 51, 0.86);
+  text-align: center;
+}
+h1,
+h2 {
+  font-family: VT323, monospace;
+  font-weight: 400;
+  line-height: 1;
+}
+h1 {
+  font-size: 7cqw;
+  color: #ffd27a;
+}
+h2 {
+  font-size: 4.6cqw;
+  color: #ffd27a;
+}
+.ecran p {
+  font-size: max(14px, 1.7cqw);
+  line-height: 1.5;
+  text-wrap: balance;
+  color: #e6dcf2;
+}
+.ecran .petit {
+  font-size: max(13px, 1.35cqw);
+  color: #c3b8d6;
+}
+.ecran .date {
+  color: #ff5f8f;
+  font-size: max(13px, 1.5cqw);
+  font-weight: 700;
+}
+.bits {
+  display: grid;
+  gap: 0.7cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.bits li {
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  font-size: max(14px, 1.6cqw);
+}
+.bits li:nth-child(1) kbd {
+  background: #ff5f8f;
+}
+.bits li:nth-child(2) kbd {
+  background: #5aa9ff;
+}
+.bits li:nth-child(3) kbd {
+  background: #ffb52e;
+}
+.souvenir {
+  font-style: italic;
+}
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2cqw;
+  margin-top: 0.4cqw;
+}
+button,
+.bouton {
+  padding: 0.9cqw 2.6cqw;
+  border: 2px solid #ff5f8f;
+  border-radius: 99px;
+  background: #ff5f8f;
+  color: #2a0b18;
+  font: inherit;
+  font-size: max(15px, 1.7cqw);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover,
+.bouton:hover {
+  background: #ff7ea5;
+}
+.discret {
+  border-color: #5d4f86;
+  background: #32294f;
+  color: #f7eedb;
+}
+.discret:hover {
+  background: #43386a;
+}
+button:focus-visible,
+.bouton:focus-visible {
+  outline: 3px solid #ffd27a;
+  outline-offset: 3px;
+}
+kbd {
+  display: inline-block;
+  min-width: 1.8em;
+  margin: 0 0.1em;
+  padding: 0.1em 0.4em;
+  border-radius: 7px;
+  background: #32294f;
+  color: #f7eedb;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+}
+.bits kbd {
+  color: #1d1733;
+}
+
+/* l'écran de fin : la même carte que dans les autres jeux */
+#fin {
+  background: rgba(29, 23, 51, 0.6);
+}
+.carte-fin {
+  display: grid;
+  gap: 1cqw;
+  width: min(92%, 54cqw);
+  padding: 2cqw 2.6cqw;
+  border: 3px solid #5d4f86;
+  border-radius: 18px;
+  background: #231c3b;
+}
+.carte-fin h2 {
+  font-size: 4cqw;
+}
+.carte-fin .grosses-etoiles {
+  color: #ffd27a;
+  font-size: max(28px, 4.4cqw);
+  letter-spacing: 0.6cqw;
+  line-height: 1;
+}
+.bilan {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8cqw;
+}
+.bilan span {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.3cqw;
+  padding: 0.9cqw 0.4cqw;
+  border-radius: 12px;
+  background: #32294f;
+}
+.bilan b {
+  font-size: max(15px, 1.9cqw);
+  font-variant-numeric: tabular-nums;
+}
+.bilan small {
+  font-size: max(11px, 1.15cqw);
+  color: #c3b8d6;
+}
+.carte-fin .conseil {
+  color: #ffd27a;
+  font-weight: 700;
+  font-size: max(13px, 1.45cqw);
+}
+.carte-fin .choix button,
+.carte-fin .bouton {
+  padding: 0.7cqw 1.9cqw;
+  font-size: max(13px, 1.55cqw);
+}
+/* en mode Aventure, la carte gagne le morceau d'octet : plus large pour tenir sur un écran */
+body.aventure .carte-fin {
+  width: min(94%, 68cqw);
+}
+body.aventure .carte-fin .souvenir {
+  font-size: max(13px, 1.45cqw);
+}

@@ -1,0 +1,679 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #060d14;
+  color: #eafffb;
+  font-family: 'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace;
+}
+#scene {
+  position: relative;
+  width: min(100vw, 177.78vh);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  container-type: inline-size;
+}
+#jeu {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#barre {
+  position: absolute;
+  top: 1.6cqw;
+  left: 2.2cqw;
+  right: 2.2cqw;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8cqw;
+  pointer-events: none;
+}
+#barre button {
+  pointer-events: auto;
+}
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6cqw;
+  padding: 0.5cqw 1.2cqw;
+  border: 2px solid #f2a93b;
+  border-radius: 99px;
+  background: #0b2430;
+  font-size: max(12px, 1.5cqw);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#dash {
+  color: #5d7f85;
+  border-color: #35545c;
+}
+#dash.pret {
+  color: #0b2430;
+  background: #4ff5e6;
+  border-color: #4ff5e6;
+}
+.disquette {
+  width: 1.4cqw;
+  height: 1.4cqw;
+  border-radius: 3px;
+  background: linear-gradient(#eafffb 0 40%, #ff5fa2 40%);
+}
+
+#message {
+  position: absolute;
+  top: 6.6cqw;
+  left: 50%;
+  translate: -50% 0;
+  max-width: 58%;
+  margin: 0;
+  padding: 1cqw 2cqw;
+  border: 2px solid #4ff5e6;
+  border-radius: 12px;
+  background: #071a24;
+  font-size: max(13px, 1.7cqw);
+  text-align: center;
+}
+#message.danger {
+  border-color: #ff4d5e;
+  color: #ffd5d9;
+}
+
+.ecran {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8cqw;
+  padding: 3cqw;
+  background: rgba(5, 18, 28, 0.8);
+  text-align: center;
+}
+#accueil {
+  background: linear-gradient(rgba(5, 18, 28, 0.92) 50%, rgba(5, 18, 28, 0.6));
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 1.4cqw;
+  padding: 2.4cqw 5cqw;
+  text-align: left;
+  overflow-y: auto;
+}
+.ecran p,
+.ecran h1,
+.ecran h2,
+.ecran ul {
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 9cqw;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #4ff5e6;
+  text-shadow: 0.5cqw 0.5cqw 0 #b4471f;
+}
+h2 {
+  font-size: 5cqw;
+  line-height: 1.1;
+  color: #4ff5e6;
+}
+.date {
+  color: #ffc661;
+  font-size: max(13px, 1.7cqw);
+}
+.phrase,
+#bilan {
+  font-size: max(14px, 2cqw);
+  max-width: 45em;
+}
+button {
+  padding: 1.1cqw 3cqw;
+  border: 0;
+  border-radius: 12px;
+  background: #f2a93b;
+  color: #201003;
+  font-family: inherit;
+  font-size: max(15px, 2cqw);
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover {
+  background: #ffc661;
+}
+button:focus-visible {
+  outline: 3px solid #eafffb;
+  outline-offset: 3px;
+}
+button.discret {
+  background: #17414d;
+  color: #eafffb;
+}
+button.discret:hover {
+  background: #20596a;
+}
+.touches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1cqw 2.4cqw;
+  padding: 0;
+  list-style: none;
+  font-size: max(12px, 1.5cqw);
+}
+.aide {
+  font-size: max(12px, 1.4cqw);
+}
+kbd {
+  padding: 0.2em 0.6em;
+  border-radius: 6px;
+  background: #eafffb;
+  color: #0b2430;
+  font: inherit;
+  font-weight: 700;
+}
+
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2cqw;
+}
+#bits {
+  position: absolute;
+  left: 1.6cqw;
+  bottom: 1.6cqw;
+  display: flex;
+  gap: 0.6cqw;
+}
+#bits span {
+  display: flex;
+  align-items: center;
+  gap: 0.6cqw;
+  padding: 0.3cqw 1cqw;
+  border: 1px solid #4ff5e6;
+  border-radius: 99px;
+  background: #0b2430e6;
+  font-size: max(11px, 1.2cqw);
+}
+#bits b {
+  font-size: 1.4em;
+  color: #4ff5e6;
+}
+#bits .coupe {
+  border-color: #ffce6b;
+  background: #5a2a12;
+}
+#bits .coupe b {
+  color: #ffce6b;
+}
+
+/* Monde 3 : les étiquettes prennent les couleurs de la rue */
+[data-monde='rue'] .pastille {
+  border-color: #5c2a3a;
+  background: #fffaf0;
+  color: #5c2a3a;
+}
+[data-monde='rue'] #dash {
+  color: #a98a80;
+  border-color: #c9a679;
+}
+[data-monde='rue'] #dash.pret {
+  background: #2f8f83;
+  border-color: #5c2a3a;
+  color: #fffaf0;
+}
+[data-monde='rue'] #message {
+  border-color: #5c2a3a;
+  background: #fffaf0;
+  color: #5c2a3a;
+}
+[data-monde='rue'] #message.danger {
+  background: #e4463a;
+  color: #fffaf0;
+}
+
+/* ── le menu : l'Atelier en grand, les mondes en cartes ── */
+#accueil .titre {
+  text-align: center;
+}
+#accueil h1 {
+  font-size: 7cqw;
+}
+.rubrique {
+  font-size: max(13px, 1.5cqw);
+  color: #ffc661;
+}
+.atelier {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2cqw;
+  padding: 0.8cqw 2.4cqw 0.8cqw 1.2cqw;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #f2a93b, #ffd27a);
+  color: #201003;
+  text-decoration: none;
+  box-shadow:
+    0 0 0 3px #f2a93b55,
+    0 0 30px #f2a93b40;
+}
+.atelier:hover {
+  filter: brightness(1.06);
+}
+.atelier:focus-visible {
+  outline: 3px solid #eafffb;
+  outline-offset: 3px;
+}
+#octet-menu {
+  width: 7cqw;
+  height: 7cqw;
+  image-rendering: pixelated;
+}
+.atelier b {
+  display: block;
+  font-size: max(17px, 2.6cqw);
+}
+.atelier small {
+  font-size: max(12px, 1.3cqw);
+}
+.compte {
+  padding: 0.5cqw 1.4cqw;
+  border-radius: 99px;
+  background: #201003;
+  color: #ffc661;
+  font-weight: 700;
+  font-size: max(12px, 1.3cqw);
+  white-space: nowrap;
+}
+
+.mondes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.2cqw;
+}
+.monde {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.2cqw;
+  min-height: 12cqw;
+  padding: 1.2cqw;
+  border: 1px solid #ffffff22;
+  border-radius: 14px;
+  color: #eafffb;
+  font-size: max(12px, 1.3cqw);
+  font-weight: 400;
+  text-align: left;
+  text-decoration: none;
+  overflow: hidden;
+}
+.monde:hover {
+  background-blend-mode: normal;
+  outline: 2px solid #4ff5e6;
+  filter: brightness(1.08);
+}
+.monde:focus-visible {
+  outline: 3px solid #eafffb;
+  outline-offset: 2px;
+}
+.monde .num {
+  position: absolute;
+  right: 1cqw;
+  top: 0.2cqw;
+  font-size: 3.4cqw;
+  font-weight: 800;
+  opacity: 0.25;
+}
+.monde b {
+  font-size: max(14px, 1.6cqw);
+}
+.monde small {
+  opacity: 0.85;
+}
+.monde .etoiles {
+  align-self: end;
+  margin-top: 0.6cqw;
+  color: #ffc661;
+  font-size: max(14px, 1.7cqw);
+  letter-spacing: 2px;
+}
+.monde[data-decor='circuits'] {
+  background: linear-gradient(160deg, #1b6a6e, #0d3b40);
+}
+.monde[data-decor='immeuble'] {
+  background: linear-gradient(160deg, #6b4a8c, #34224a);
+}
+.monde[data-decor='rue'] {
+  background: linear-gradient(160deg, #e08a4b, #9a4a2a);
+}
+.monde[data-decor='metro'] {
+  background: linear-gradient(160deg, #e9dcc2, #b9a77f);
+  color: #1b1b1b;
+}
+.monde[data-decor='metro'] .etoiles {
+  color: #8a5a00;
+}
+.monde[data-decor='seine'] {
+  background: linear-gradient(160deg, #2c6fa8, #173b5e);
+}
+.ferme {
+  filter: saturate(0.3) brightness(0.7);
+  cursor: default;
+}
+.monde.ferme:hover {
+  outline: none;
+  filter: saturate(0.3) brightness(0.7);
+}
+.ferme .etoiles {
+  font-size: max(11px, 1.2cqw);
+  letter-spacing: 0;
+  color: #eafffb;
+}
+
+.bas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  gap: 1.6cqw;
+  align-items: start;
+}
+.pouvoirs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8cqw;
+  align-items: center;
+}
+.pouvoirs .rubrique {
+  flex-basis: 100%;
+}
+.pouvoir {
+  padding: 0.6cqw 1.6cqw;
+  border: 1px solid #2c6b67;
+  border-radius: 99px;
+  background: #12393b;
+  color: #eafffb;
+  font-weight: 700;
+  font-size: max(12px, 1.4cqw);
+  text-decoration: none;
+}
+a.pouvoir:hover {
+  border-color: #4ff5e6;
+}
+.pouvoir .etoiles {
+  margin-left: 0.6cqw;
+  color: #ffc661;
+}
+#accueil .touches {
+  display: block;
+  padding: 0.8cqw 1.2cqw;
+  border: 1px solid #1f4a52;
+  border-radius: 12px;
+  background: #0b262c;
+  font-size: max(12px, 1.3cqw);
+}
+.touches summary {
+  color: #ffc661;
+  font-weight: 700;
+  cursor: pointer;
+}
+.touches[open] p {
+  margin-top: 0.6cqw;
+  line-height: 2;
+}
+
+/* icônes des objets (les mêmes que dans le grappin) */
+.objet {
+  display: inline-block;
+  width: max(14px, 1.6cqw);
+  height: max(14px, 1.6cqw);
+  border-radius: 4px;
+  margin-top: 0.4cqw;
+}
+.objet.bit {
+  border-radius: 50%;
+  background: #5ffbee;
+  box-shadow: 0 0 8px #5ffbee;
+}
+.objet.fusible {
+  background: linear-gradient(90deg, #bbb 20%, #f2b632 20% 80%, #bbb 80%);
+}
+.objet.telecarte {
+  border: 2px solid #eafffb;
+  background: #3d7bd9;
+}
+.objet.ticket {
+  border: 2px dashed #6b5a14;
+  background: #e9d36a;
+}
+.objet.bouteille {
+  width: max(10px, 1.1cqw);
+  border-radius: 6px 6px 3px 3px;
+  background: #6fcf6f;
+}
+
+@media (max-aspect-ratio: 4/3) {
+  .mondes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── la barre en jeu, la même partout ── */
+.pastille.nom {
+  color: #ffc661;
+}
+#barre .vide {
+  flex: 1;
+}
+#bouton-pause {
+  padding: 0.5cqw 1.4cqw;
+  font-size: max(12px, 1.5cqw);
+  color: #eafffb;
+  cursor: pointer;
+}
+#bouton-pause:hover {
+  background: #17414d;
+}
+#route {
+  position: absolute;
+  left: 2.2cqw;
+  right: 2.2cqw;
+  top: 5.2cqw;
+  height: 0.5cqw;
+  min-height: 4px;
+  border-radius: 99px;
+  background: #071a2499;
+  pointer-events: none;
+}
+#route-fait {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-radius: 99px;
+  background: #f2a93b;
+}
+#route-octet {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 2.3cqw;
+  height: 1.9cqw;
+  min-width: 17px;
+  min-height: 14px;
+  translate: -50% -55%;
+  border: 2px solid #0b2430;
+  border-radius: 6px;
+  background: #f3e6c8;
+  box-shadow: 0 2px 0 #0b243088;
+}
+/* (24/12) la petite tête d'Octet : son écran sombre, ses deux yeux cyan, son antenne */
+#route-octet::before {
+  content: '';
+  position: absolute;
+  inset: 18% 14% 22%;
+  border-radius: 3px;
+  background:
+    radial-gradient(circle at 32% 50%, #5ffbee 0 16%, transparent 18%),
+    radial-gradient(circle at 68% 50%, #5ffbee 0 16%, transparent 18%), #123a4a;
+}
+#route-octet::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -45%;
+  width: 2px;
+  height: 40%;
+  translate: -50% 0;
+  background: #0b2430;
+  box-shadow: 0 -2px 0 2px #5ffbee;
+  border-radius: 2px;
+}
+[data-monde='rue'] #route {
+  background: #5c2a3a55;
+}
+[data-monde='rue'] #route-fait {
+  background: #5c2a3a;
+}
+
+/* ── l'écran de fin, le même partout ── */
+#fin {
+  background: rgba(5, 18, 28, 0.82);
+}
+.carte-fin {
+  display: grid;
+  gap: 1.1cqw;
+  width: min(92%, 52cqw);
+  padding: 2.2cqw 2.6cqw;
+  border: 2px solid #4ff5e6;
+  border-radius: 18px;
+  background: #0b262c;
+}
+.carte-fin h2 {
+  font-size: 3.6cqw;
+}
+.grosses-etoiles {
+  color: #ffc661;
+  font-size: max(28px, 4.4cqw);
+  letter-spacing: 0.6cqw;
+  line-height: 1;
+}
+.bilan {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 0.8cqw;
+}
+.bilan span {
+  display: grid;
+  justify-items: center;
+  gap: 0.2cqw;
+  padding: 0.9cqw 0.4cqw;
+  border-radius: 12px;
+  background: #12393b;
+}
+.bilan b {
+  font-size: max(15px, 2cqw);
+  font-variant-numeric: tabular-nums;
+}
+.bilan small {
+  font-size: max(11px, 1.2cqw);
+  color: #b9d8d3;
+}
+.conseil {
+  color: #ffc661;
+  font-size: max(13px, 1.5cqw);
+}
+.carte-fin .phrase {
+  font-size: max(13px, 1.5cqw);
+  font-style: italic;
+}
+.carte-fin .choix button,
+.carte-fin .bouton {
+  padding: 0.8cqw 2cqw;
+  font-size: max(13px, 1.6cqw);
+  border-radius: 99px;
+}
+.bouton {
+  display: inline-block;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.bouton.discret {
+  background: #17414d;
+  color: #eafffb;
+}
+.bouton.discret:hover {
+  background: #20596a;
+}
+
+/* la carte du mode Aventure, en vert Minitel */
+.aventure-carte {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2cqw;
+  padding: 0.8cqw 2.4cqw 0.8cqw 1.2cqw;
+  border: 1px solid #3fae6a;
+  border-radius: 16px;
+  background: #06140c repeating-linear-gradient(#06140c 0 3px, #08200f 3px 4px);
+  color: #c8ffd6;
+  text-decoration: none;
+  box-shadow: 0 0 24px #3fae6a33;
+}
+.aventure-carte:hover {
+  box-shadow:
+    0 0 0 2px #3fae6a,
+    0 0 30px #3fae6a55;
+}
+.aventure-carte:focus-visible {
+  outline: 3px solid #eafffb;
+  outline-offset: 3px;
+}
+.minitel-mini {
+  display: grid;
+  place-items: center;
+  width: 7cqw;
+  height: 4.6cqw;
+  border: 2px solid #3fae6a;
+  border-radius: 8px;
+  color: #ffd65a;
+  font-weight: 800;
+  font-size: max(13px, 1.6cqw);
+  text-shadow: 0 0 8px #ffd65a88;
+}
+.aventure-carte b {
+  display: block;
+  font-size: max(16px, 2.2cqw);
+}
+.aventure-carte small {
+  font-size: max(12px, 1.3cqw);
+  color: #9fe8b5;
+}
+.aventure-carte .compte {
+  background: #3fae6a;
+  color: #06140c;
+}
+
+/* les écrans (pause, fin) défilent si la carte est plus haute que l'écran */
+#fin,
+#pause {
+  justify-content: safe center;
+  overflow-y: auto;
+}

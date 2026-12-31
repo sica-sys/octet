@@ -1,80 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Octet · La prise-grappin</title>
-  <link rel="stylesheet" href="grappin.css">
-  <link rel="stylesheet" href="../aventure-minitel.css">
-</head>
-<body>
-  <canvas id="jeu" aria-label="Octet se balance avec sa prise"></canvas>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Octet · La prise-grappin</title>
+    <link rel="stylesheet" href="css/grappin.css" />
+    <link rel="stylesheet" href="../css/aventure-minitel.css" />
+  </head>
+  <body>
+    <canvas id="jeu" aria-label="Octet se balance avec sa prise"></canvas>
 
-  <div id="haut">
-    <span class="pastille" id="nom-niveau" title="Monde">Les circuits</span>
-    <span class="pastille" title="Objets"><i class="ico ico-bit" id="ico-objet"></i><b id="disq">0</b>&thinsp;/&thinsp;<span id="total">0</span></span>
-    <span class="pastille" id="pastille-rare" title="La disquette rare"><i class="ico ico-disq"></i>rare</span>
-    <span class="pastille" title="Bugs secoués"><i class="ico ico-bug"></i><b id="chasses">0</b></span>
-    <span class="pastille" title="Chutes"><i class="ico ico-chute"></i><b id="chutes">0</b></span>
-    <span class="vide"></span>
-    <span class="pastille" id="chrono" title="Temps">0:00</span>
-    <button id="bouton-pause" class="discret">Pause</button>
-  </div>
-  <div id="route"><i id="route-fait"></i><s></s><b id="route-octet"></b></div>
-  <p id="bulle" hidden></p>
-  <p id="aide"><span><kbd>←</kbd><kbd>→</kbd> courir / se balancer</span><span><kbd>Espace</kbd> sauter</span><span>tenir <kbd>X</kbd> ou le clic = la prise</span><span><kbd>↑</kbd><kbd>↓</kbd> raccourcir / allonger</span><span><kbd>Échap</kbd> pause</span></p>
+    <div id="haut">
+      <span class="pastille" id="nom-niveau" title="Monde">Les circuits</span>
+      <span class="pastille" title="Objets"
+        ><i class="ico ico-bit" id="ico-objet"></i><b id="disq">0</b>&thinsp;/&thinsp;<span id="total"
+          >0</span
+        ></span
+      >
+      <span class="pastille" id="pastille-rare" title="La disquette rare"
+        ><i class="ico ico-disq"></i>rare</span
+      >
+      <span class="pastille" title="Bugs secoués"><i class="ico ico-bug"></i><b id="chasses">0</b></span>
+      <span class="pastille" title="Chutes"><i class="ico ico-chute"></i><b id="chutes">0</b></span>
+      <span class="vide"></span>
+      <span class="pastille" id="chrono" title="Temps">0:00</span>
+      <button id="bouton-pause" class="discret">Pause</button>
+    </div>
+    <div id="route"><i id="route-fait"></i><s></s><b id="route-octet"></b></div>
+    <p id="bulle" hidden></p>
+    <p id="aide">
+      <span><kbd>←</kbd><kbd>→</kbd> courir / se balancer</span><span><kbd>Espace</kbd> sauter</span
+      ><span>tenir <kbd>X</kbd> ou le clic = la prise</span
+      ><span><kbd>↑</kbd><kbd>↓</kbd> raccourcir / allonger</span><span><kbd>Échap</kbd> pause</span>
+    </p>
 
-  <section id="accueil" class="ecran">
-    <div class="carte">
-      <p class="etiquette">Pouvoir d'Octet</p>
-      <h1>La prise-grappin</h1>
-      <p>Octet lance sa queue-prise dans les prises murales et se balance au-dessus des trous, jusqu'au serveur.</p>
-      <div class="etapes">
-        <div class="etape"><b>1</b><span>Cours et <kbd>Espace</kbd> au bord du trou.</span></div>
-        <div class="etape"><b>2</b><span>En l'air, <strong>tiens <kbd>X</kbd></strong> : la prise jaune t'attrape.</span></div>
-        <div class="etape"><b>3</b><span>Balance-toi avec <kbd>←</kbd><kbd>→</kbd>, puis <strong>lâche</strong> pour voler.</span></div>
+    <section id="accueil" class="ecran">
+      <div class="carte">
+        <p class="etiquette">Pouvoir d'Octet</p>
+        <h1>La prise-grappin</h1>
+        <p>
+          Octet lance sa queue-prise dans les prises murales et se balance au-dessus des trous, jusqu'au
+          serveur.
+        </p>
+        <div class="etapes">
+          <div class="etape">
+            <b>1</b><span>Cours et <kbd>Espace</kbd> au bord du trou.</span>
+          </div>
+          <div class="etape">
+            <b>2</b
+            ><span
+              >En l'air, <strong>tiens <kbd>X</kbd></strong> : la prise jaune t'attrape.</span
+            >
+          </div>
+          <div class="etape">
+            <b>3</b
+            ><span>Balance-toi avec <kbd>←</kbd><kbd>→</kbd>, puis <strong>lâche</strong> pour voler.</span>
+          </div>
+        </div>
+        <p class="attention">
+          <i class="ico ico-bug"></i
+          ><span
+            >Des <strong>bugs-araignées</strong> descendent le fil. Lâche avant qu'ils arrivent, ou
+            balance-toi très fort pour les secouer.</span
+          >
+        </p>
+        <div id="niveaux" class="niveaux"></div>
+        <div class="choix"><a class="bouton discret" href="../index.html">Menu d'Octet</a></div>
       </div>
-      <p class="attention"><i class="ico ico-bug"></i><span>Des <strong>bugs-araignées</strong> descendent le fil. Lâche avant qu'ils arrivent, ou balance-toi très fort pour les secouer.</span></p>
-      <div id="niveaux" class="niveaux"></div>
-      <div class="choix"><a class="bouton discret" href="../index.html">Menu d'Octet</a></div>
-    </div>
-  </section>
+    </section>
 
-  <section id="pause" class="ecran" hidden>
-    <div class="carte">
-      <h2>Pause</h2>
-      <div class="choix"><button id="reprendre">Reprendre</button><button id="recommencer" class="discret">Recommencer</button><button id="pause-niveaux" class="discret">Niveaux</button></div>
-    </div>
-  </section>
-
-  <section id="fin" class="ecran" hidden>
-    <div class="carte">
-      <p class="etiquette">Niveau terminé</p>
-      <h2 id="titre-fin">Branché sur le serveur !</h2>
-      <p id="etoiles"></p>
-      <div class="bilan">
-        <div><b id="f-disq">0</b><span id="f-nom-objets">objets</span></div>
-        <div><b id="f-rare">non</b><span>disquette rare</span></div>
-        <div><b id="f-chasses">0</b><span>bugs secoués</span></div>
-        <div><b id="f-chutes">0</b><span>chutes</span></div>
-        <div><b id="f-temps">0:00</b><span>temps</span></div>
+    <section id="pause" class="ecran" hidden>
+      <div class="carte">
+        <h2>Pause</h2>
+        <div class="choix">
+          <button id="reprendre">Reprendre</button
+          ><button id="recommencer" class="discret">Recommencer</button
+          ><button id="pause-niveaux" class="discret">Niveaux</button>
+        </div>
       </div>
-      <p id="conseil"></p>
-      <div class="choix"><button id="suivant">Niveau suivant</button><button id="rejouer" class="discret">Rejouer</button><button id="vers-niveaux" class="discret">Niveaux</button><a class="bouton discret" href="atelier.html">Atelier</a><a class="bouton discret" href="../index.html">Menu</a></div>
-    </div>
-  </section>
+    </section>
 
-  <script src="../compagnon/octet-donnees.js"></script>
-  <script src="../mondes/rue.js"></script>
-  <script src="../moteur.js"></script>
-  <script src="../dessin.js"></script>
-  <script src="../effets/effets-donnees.js"></script>
-  <script src="../effets.js"></script>
-  <script src="../sons.js"></script>
-  <script src="objets-dessin.js"></script>
-  <script src="../progres.js"></script>
-  <script src="../aventure-commun.js"></script>
-  <script src="grappin-regles.js"></script>
-  <script src="grappin.js"></script>
-</body>
+    <section id="fin" class="ecran" hidden>
+      <div class="carte">
+        <p class="etiquette">Niveau terminé</p>
+        <h2 id="titre-fin">Branché sur le serveur !</h2>
+        <p id="etoiles"></p>
+        <div class="bilan">
+          <div><b id="f-disq">0</b><span id="f-nom-objets">objets</span></div>
+          <div><b id="f-rare">non</b><span>disquette rare</span></div>
+          <div><b id="f-chasses">0</b><span>bugs secoués</span></div>
+          <div><b id="f-chutes">0</b><span>chutes</span></div>
+          <div><b id="f-temps">0:00</b><span>temps</span></div>
+        </div>
+        <p id="conseil"></p>
+        <div class="choix">
+          <button id="suivant">Niveau suivant</button><button id="rejouer" class="discret">Rejouer</button
+          ><button id="vers-niveaux" class="discret">Niveaux</button
+          ><a class="bouton discret" href="atelier.html">Atelier</a
+          ><a class="bouton discret" href="../index.html">Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <script src="../compagnon/octet-donnees.js"></script>
+    <script src="../js/mondes/rue.js"></script>
+    <script src="../js/moteur.js"></script>
+    <script src="../js/dessin.js"></script>
+    <script src="../effets/effets-donnees.js"></script>
+    <script src="../js/effets.js"></script>
+    <script src="../js/sons.js"></script>
+    <script src="js/objets-dessin.js"></script>
+    <script src="../js/progres.js"></script>
+    <script src="../js/aventure-commun.js"></script>
+    <script src="js/grappin-regles.js"></script>
+    <script src="js/grappin.js"></script>
+  </body>
 </html>

@@ -1,71 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Octet · La traversée</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-  <link rel="stylesheet" href="traversee.css">
-  <link rel="stylesheet" href="../aventure-minitel.css">
-</head>
-<body>
-  <main id="scene">
-    <canvas id="jeu" width="1280" height="720" aria-label="La Seine la nuit, en coupe, avec Octet qui nage"></canvas>
-    <header id="barre" hidden>
-      <span class="pastille nom" id="nom-niv" title="Monde">6 · Seine</span>
-      <span class="pastille" title="Bouteilles"><i class="bouteille"></i><b id="nb-bout">0/7</b></span>
-      <span class="pastille coeurs" id="vies" title="Vies">♥♥♥</span>
-      <span class="pastille" id="batterie" title="Batterie"><i></i><i></i><i></i></span>
-      <span class="pastille" id="pastille-rare" title="Disquette rare"><i class="disquette"></i></span>
-      <span class="pastille" id="chrono" title="Temps">0:00</span>
-    </header>
-    <button class="pastille" id="bouton-pause" aria-label="Pause" hidden>❚❚</button>
-    <p id="message" hidden></p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Octet · La traversée</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=VT323&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/traversee.css" />
+    <link rel="stylesheet" href="../css/aventure-minitel.css" />
+  </head>
+  <body>
+    <main id="scene">
+      <canvas
+        id="jeu"
+        width="1280"
+        height="720"
+        aria-label="La Seine la nuit, en coupe, avec Octet qui nage"
+      ></canvas>
+      <header id="barre" hidden>
+        <span class="pastille nom" id="nom-niv" title="Monde">6 · Seine</span>
+        <span class="pastille" title="Bouteilles"><i class="bouteille"></i><b id="nb-bout">0/7</b></span>
+        <span class="pastille coeurs" id="vies" title="Vies">♥♥♥</span>
+        <span class="pastille" id="batterie" title="Batterie"><i></i><i></i><i></i></span>
+        <span class="pastille" id="pastille-rare" title="Disquette rare"><i class="disquette"></i></span>
+        <span class="pastille" id="chrono" title="Temps">0:00</span>
+      </header>
+      <button class="pastille" id="bouton-pause" aria-label="Pause" hidden>❚❚</button>
+      <p id="message" hidden></p>
 
-    <section id="debut" class="ecran">
-      <p class="date">Chapitre 6 · 14 novembre 1984, 23 h 52</p>
-      <h1>La traversée</h1>
-      <p>Le métro s'arrête au bord de l'eau. Camille a traversé la Seine : suis ses <b>messages en bouteille</b> jusqu'à l'autre quai.</p>
-      <ul class="regles">
-        <li><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd><span>nager. Le <b>courant</b> te pousse vers la gauche, fort sous les ponts.</span></li>
-        <li><kbd>Espace</kbd><span>l'<b>aimant</b> : tiens-le près du métal (bouées, chaînes, coques, vélos…) pour t'y coller. Fonce sur une méduse ou un crabe pour le battre.</span></li>
-      </ul>
-      <div id="niveaux">
-        <button><b>Niveau 1 · Sous les péniches</b><small></small></button>
-        <button><b>Bonus 2 · Le cimetière des vélos</b><small></small></button>
-        <button><b>Bonus 3 · Les eaux noires</b><small></small></button>
-      </div>
-      <p class="petit"><kbd>Échap</kbd> pause &nbsp; <kbd>M</kbd> son &nbsp; · &nbsp; <a href="../index.html">Menu d'Octet</a></p>
-    </section>
-    <section id="pause" class="ecran" hidden>
-      <h2>Pause</h2>
-      <div class="choix"><button id="reprendre">Reprendre</button><button id="recommencer" class="discret">Recommencer</button><a class="bouton discret" href="../index.html">Menu</a></div>
-      <p class="petit"><kbd>Échap</kbd> reprendre &nbsp; <kbd>M</kbd> son</p>
-    </section>
-    <section id="fin" class="ecran" hidden>
-      <div class="carte-fin">
-        <p class="date" id="nom-niveau"></p>
-        <h2 id="titre-fin"></h2>
-        <p class="grosses-etoiles" id="etoiles-fin" aria-label="Étoiles"></p>
-        <div class="bilan">
-          <span><i class="bouteille"></i><b id="f-bout"></b><small>bouteilles</small></span>
-          <span><i class="disquette"></i><b id="f-rare"></b><small>disquette rare</small></span>
-          <span><b id="f-pops"></b><small>ennemis battus</small></span>
-          <span><b id="f-temps"></b><small>temps</small></span>
+      <section id="debut" class="ecran">
+        <p class="date">Chapitre 6 · 14 novembre 1984, 23 h 52</p>
+        <h1>La traversée</h1>
+        <p>
+          Le métro s'arrête au bord de l'eau. Camille a traversé la Seine : suis ses
+          <b>messages en bouteille</b> jusqu'à l'autre quai.
+        </p>
+        <ul class="regles">
+          <li>
+            <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd
+            ><span>nager. Le <b>courant</b> te pousse vers la gauche, fort sous les ponts.</span>
+          </li>
+          <li>
+            <kbd>Espace</kbd
+            ><span
+              >l'<b>aimant</b> : tiens-le près du métal (bouées, chaînes, coques, vélos…) pour t'y coller.
+              Fonce sur une méduse ou un crabe pour le battre.</span
+            >
+          </li>
+        </ul>
+        <div id="niveaux">
+          <button><b>Niveau 1 · Sous les péniches</b><small></small></button>
+          <button><b>Bonus 2 · Le cimetière des vélos</b><small></small></button>
+          <button><b>Bonus 3 · Les eaux noires</b><small></small></button>
         </div>
-        <p class="conseil" id="conseil"></p>
-        <p class="souvenir" id="souvenir"></p>
-        <div class="choix"><button id="suivant">Niveau bonus suivant →</button><button id="rejouer" class="discret">Rejouer</button><a class="bouton discret" href="atelier.html">Atelier</a><a class="bouton discret" href="../index.html">Menu</a></div>
-      </div>
-    </section>
-  </main>
-  <script src="../compagnon/octet-donnees.js"></script>
-  <script src="../effets/effets-donnees.js"></script>
-  <script src="../effets.js"></script>
-  <script src="../sons.js"></script>
-  <script src="../progres.js"></script>
-  <script src="../aventure-commun.js"></script>
-  <script src="traversee-regles.js"></script>
-  <script src="traversee.js"></script>
-</body>
+        <p class="petit">
+          <kbd>Échap</kbd> pause &nbsp; <kbd>M</kbd> son &nbsp; · &nbsp;
+          <a href="../index.html">Menu d'Octet</a>
+        </p>
+      </section>
+      <section id="pause" class="ecran" hidden>
+        <h2>Pause</h2>
+        <div class="choix">
+          <button id="reprendre">Reprendre</button
+          ><button id="recommencer" class="discret">Recommencer</button
+          ><a class="bouton discret" href="../index.html">Menu</a>
+        </div>
+        <p class="petit"><kbd>Échap</kbd> reprendre &nbsp; <kbd>M</kbd> son</p>
+      </section>
+      <section id="fin" class="ecran" hidden>
+        <div class="carte-fin">
+          <p class="date" id="nom-niveau"></p>
+          <h2 id="titre-fin"></h2>
+          <p class="grosses-etoiles" id="etoiles-fin" aria-label="Étoiles"></p>
+          <div class="bilan">
+            <span><i class="bouteille"></i><b id="f-bout"></b><small>bouteilles</small></span>
+            <span><i class="disquette"></i><b id="f-rare"></b><small>disquette rare</small></span>
+            <span><b id="f-pops"></b><small>ennemis battus</small></span>
+            <span><b id="f-temps"></b><small>temps</small></span>
+          </div>
+          <p class="conseil" id="conseil"></p>
+          <p class="souvenir" id="souvenir"></p>
+          <div class="choix">
+            <button id="suivant">Niveau bonus suivant →</button
+            ><button id="rejouer" class="discret">Rejouer</button
+            ><a class="bouton discret" href="atelier.html">Atelier</a
+            ><a class="bouton discret" href="../index.html">Menu</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="../compagnon/octet-donnees.js"></script>
+    <script src="../effets/effets-donnees.js"></script>
+    <script src="../js/effets.js"></script>
+    <script src="../js/sons.js"></script>
+    <script src="../js/progres.js"></script>
+    <script src="../js/aventure-commun.js"></script>
+    <script src="js/traversee-regles.js"></script>
+    <script src="js/traversee.js"></script>
+  </body>
 </html>

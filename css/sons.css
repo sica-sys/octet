@@ -1,0 +1,36 @@
+/* 🔊 Le bouton son de tous les jeux d'Octet (créé par sons.js) */
+.bouton-son {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  padding: 8px 16px;
+  border: 1px solid #3fae6a;
+  border-radius: 999px;
+  background: #06140cee;
+  color: #c8ffd6;
+  font:
+    700 15px 'DejaVu Sans Mono',
+    monospace;
+  cursor: pointer;
+  box-shadow: 0 4px 14px #0008;
+  transition:
+    transform 0.15s,
+    background 0.2s;
+}
+.bouton-son:hover {
+  transform: scale(1.06);
+  background: #0d2a18;
+}
+.bouton-son:active {
+  transform: scale(0.95);
+}
+.bouton-son:focus-visible {
+  outline: 2px solid #ffd65a;
+  outline-offset: 2px;
+}
+.bouton-son.coupe {
+  border-color: #e0675f;
+  color: #ffb3ad;
+  background: #1a0806ee;
+}

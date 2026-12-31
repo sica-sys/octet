@@ -7,7 +7,7 @@ Retrouve les 8 morceaux d'Octet et découvre la vérité.
 
 Un ordinateur, un navigateur et un clavier suffisent : rien à installer. Au doigt sur téléphone, seul Terminal Quest est jouable pour l'instant.
 
-![Octet dans le premier niveau, les Circuits](capture.png)
+![Octet dans le premier niveau, les Circuits](img/capture.png)
 
 ## Ce qu'il y a dedans
 

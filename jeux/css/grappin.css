@@ -1,0 +1,461 @@
+/* 🔌 Prise-grappin : l'interface (le jeu lui-même est dessiné sur le canvas) */
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  overflow: hidden;
+  background: #061a1c;
+  color: #e8f6f3;
+  font-family: 'Atkinson Hyperlegible', 'Noto Sans', system-ui, sans-serif;
+}
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+/* ── barre du haut ── */
+#haut {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: rgba(6, 26, 28, 0.78);
+  border: 1px solid rgba(46, 196, 182, 0.35);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(6px);
+}
+.pastille b {
+  font-size: 18px;
+}
+#nom-niveau {
+  color: #f2b632;
+  font-weight: 700;
+}
+.vide {
+  flex: 1;
+}
+#bouton-pause {
+  pointer-events: auto;
+  padding: 7px 14px;
+  font-size: 16px;
+}
+.ico {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  flex: none;
+}
+.ico-disq {
+  background: #ff5fa2;
+  box-shadow:
+    inset 0 5px 0 #fff3f8,
+    inset 0 -6px 0 #ffd2e4;
+}
+.ico-bug {
+  border-radius: 50%;
+  background: #2a1633;
+  box-shadow: 0 0 0 2px #ff4d5e;
+}
+.ico-chute {
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid #8fb9b3;
+}
+.ico-bit {
+  background: #5ffbee;
+  box-shadow: 0 0 8px rgba(95, 251, 238, 0.7);
+}
+.ico-fusible {
+  width: 20px;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #b9c2c9 25%, #ffd36b 25% 75%, #b9c2c9 75%);
+}
+.ico-ticket {
+  width: 20px;
+  height: 12px;
+  border-radius: 2px;
+  background: linear-gradient(#f3e3a1 60%, #6b4a2b 60%);
+}
+.ico-telecarte {
+  width: 20px;
+  height: 13px;
+  border-radius: 2px;
+  background: #1f4fa8;
+  box-shadow: inset 4px 3px 0 -1px #f2c14e;
+}
+.ico-bouteille {
+  width: 10px;
+  height: 18px;
+  border-radius: 4px;
+  background: #46aa6e;
+}
+#pastille-rare {
+  color: #7f9f9b;
+}
+#pastille-rare .ico {
+  opacity: 0.35;
+}
+#pastille-rare.trouvee {
+  color: #ffb3d2;
+  border-color: #ff5fa2;
+}
+#pastille-rare.trouvee .ico {
+  opacity: 1;
+}
+
+/* ── les cartes des 3 niveaux (accueil) ── */
+.niveaux {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.niveau {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 16px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 400;
+  color: #e8f6f3;
+  border: 2px solid transparent;
+}
+.niveau b {
+  font-size: 20px;
+}
+.niveau:hover,
+.niveau:focus-visible {
+  border-color: #f2b632;
+}
+.niveau[data-decor='circuits'] {
+  background: #0f4a4a;
+}
+.niveau[data-decor='immeuble'] {
+  background: #3b2a45;
+}
+.niveau[data-decor='metro'] {
+  background: #1d2c47;
+}
+.niveau-num {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f2b632;
+  color: #1d1405;
+  font-weight: 700;
+}
+.niveau-obj {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #cfe8e4;
+}
+.niveau-etoiles em {
+  font-style: normal;
+  font-size: 20px;
+  color: #f2b632;
+}
+.niveau-etoiles em.eteinte,
+#etoiles .eteinte {
+  color: rgba(255, 255, 255, 0.18);
+}
+
+/* la couleur de la barre du haut suit le décor */
+body[data-decor='immeuble'] .pastille {
+  border-color: rgba(242, 182, 50, 0.35);
+  background: rgba(30, 20, 34, 0.8);
+}
+body[data-decor='metro'] .pastille {
+  border-color: rgba(242, 210, 75, 0.35);
+  background: rgba(12, 18, 28, 0.82);
+}
+body[data-decor='immeuble'] #route i,
+body[data-decor='metro'] #route i {
+  background: #f2d24b;
+}
+
+/* ── la progression jusqu'au serveur ── */
+#route {
+  position: fixed;
+  top: 64px;
+  left: 16px;
+  right: 16px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(46, 196, 182, 0.18);
+  pointer-events: none;
+}
+#route i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 99px;
+  background: #2ec4b6;
+}
+#route b {
+  position: absolute;
+  top: -5px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: #f2b632;
+  border: 3px solid #061a1c;
+}
+#route s {
+  position: absolute;
+  right: -4px;
+  top: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #5ffbee;
+  border: 3px solid #061a1c;
+}
+
+/* ── bulle de conseil et aide des touches ── */
+#bulle {
+  position: fixed;
+  top: 92px;
+  left: 50%;
+  translate: -50% 0;
+  max-width: min(90vw, 620px);
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: #f2b632;
+  color: #1d1405;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+#aide {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  max-width: calc(100vw - 32px);
+  padding: 8px 18px;
+  border-radius: 14px;
+  background: rgba(6, 26, 28, 0.82);
+  border: 1px solid rgba(46, 196, 182, 0.3);
+  font-size: 15px;
+  color: #bfe3dd;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+#aide.efface {
+  opacity: 0;
+}
+kbd {
+  display: inline-block;
+  min-width: 1.8em;
+  padding: 1px 7px;
+  border-radius: 7px;
+  background: #12393b;
+  border: 1px solid #2c6b67;
+  border-bottom-width: 3px;
+  color: #e8f6f3;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ── écrans (accueil, pause, fin) ── */
+.ecran {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: safe center;
+  overflow-y: auto;
+  padding: 16px;
+  background: rgba(4, 18, 20, 0.72);
+  backdrop-filter: blur(3px);
+}
+.carte {
+  width: min(780px, 100%);
+  padding: 22px 30px;
+  border-radius: 20px;
+  background: #0b2729;
+  border: 1px solid #2c6b67;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+.carte > * + * {
+  margin-top: 12px;
+}
+.etiquette {
+  color: #2ec4b6;
+  font-size: 15px;
+  font-weight: 700;
+}
+h1 {
+  color: #f2b632;
+  font-size: clamp(32px, 5vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+h2 {
+  color: #f2b632;
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.1;
+}
+.carte p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #d4ece8;
+}
+.etapes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  text-align: left;
+}
+.etape {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #0f3335;
+  border: 1px solid #1f5452;
+}
+.etape b {
+  display: block;
+  margin-bottom: 6px;
+  color: #f2b632;
+  font-size: 22px;
+}
+.etape span {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #cfe8e4;
+}
+.attention {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255, 77, 94, 0.12);
+  border: 1px solid rgba(255, 77, 94, 0.45);
+  text-align: left;
+  font-size: 15px;
+}
+.attention .ico-bug {
+  width: 22px;
+  height: 22px;
+}
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+button,
+.bouton {
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 99px;
+  border: none;
+  background: #2ec4b6;
+  color: #062420;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover,
+.bouton:hover {
+  background: #5ad8cc;
+}
+button:focus-visible,
+.bouton:focus-visible {
+  outline: 3px solid #f2b632;
+  outline-offset: 3px;
+}
+.discret {
+  background: transparent;
+  color: #bfe3dd;
+  border: 1px solid #2c6b67;
+}
+.discret:hover {
+  background: #12393b;
+}
+
+/* bilan de fin */
+#etoiles {
+  font-size: 40px;
+  letter-spacing: 6px;
+  color: #f2b632;
+}
+.bilan {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.bilan div {
+  padding: 12px 8px;
+  border-radius: 14px;
+  background: #0f3335;
+}
+.bilan b {
+  display: block;
+  font-size: 26px;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.bilan span {
+  font-size: 14px;
+  color: #9cc9c2;
+}
+
+@media (max-width: 640px) {
+  .etapes,
+  .bilan,
+  .niveaux {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .carte {
+    padding: 22px 18px;
+  }
+  #aide {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,7 @@
+# fichiers fabriqués par des scripts, ou venus d'ailleurs
+*-donnees.js
+3d/octet-modele.js
+3d/vendor/
+maquettes/
+*.md
+*.json
